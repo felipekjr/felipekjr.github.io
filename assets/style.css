@@ -48,9 +48,9 @@ p, li { text-wrap: pretty; }
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Page frame ---------- */
-.page { width: min(100% - 2.5rem, 1240px); margin-inline: auto; display: grid; grid-template-columns: 336px minmax(0, 840px); gap: 64px; }
+.page { position: relative; width: min(100% - 2.5rem, 1240px); margin-inline: auto; display: grid; grid-template-columns: 336px minmax(0, 840px); gap: 64px; }
 
-.me { align-self: start; padding: 56px 0 24px; color: var(--muted); }
+.me { align-self: start; padding: 72px 0 24px; color: var(--muted); }
 @media (min-width: 921px) and (min-height: 36em) { .me { position: sticky; top: 0; } }   /* only when it fits, so it never needs a scrollbar */
 .me-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .portrait { width: 80px; height: 80px; border-radius: 22px; object-fit: cover; box-shadow: 0 0 0 1px var(--ring); }
@@ -58,7 +58,12 @@ p, li { text-wrap: pretty; }
 .me-bio { margin-top: 10px; display: grid; gap: 16px; }
 .me-bio b { font-weight: 600; }
 
-.prefs { display: flex; margin: -8px -8px 0 0; }
+.prefs { position: absolute; z-index: 1; top: 16px; right: -8px; display: flex; align-items: center; }   /* top right corner, as on the inner pages */
+.mode { display: flex; padding: 3px; border-radius: 99px; background: var(--fill); }
+.mode button { position: relative; display: grid; place-items: center; width: 32px; height: 30px; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--muted); }
+.mode button:hover, .mode button[aria-pressed="true"] { color: var(--ink); }
+.mode button[aria-pressed="true"] { background: var(--card-bg); box-shadow: var(--card); }
+.mode .ic { width: 16px; height: 16px; }
 .theme { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--muted); }
 .theme:hover { color: var(--ink); }
 .theme .ic { width: 17px; height: 17px; }
@@ -75,8 +80,10 @@ p, li { text-wrap: pretty; }
 .social a:hover, .social button:hover { background: var(--fill-2); }
 .social svg { width: 17px; height: 17px; fill: currentColor; }
 .copy { position: relative; }
-.pop { position: absolute; z-index: 1; left: 50%; bottom: calc(100% + 8px); padding: 7px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .8125rem; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; translate: -50% 8px; transition: opacity .18s, translate .18s; }
-.pop.on { opacity: 1; translate: -50% 0; }
+.pop, .mode button::after { position: absolute; z-index: 1; left: 50%; bottom: calc(100% + 8px); padding: 7px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .8125rem; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; translate: -50% 8px; transition: opacity .18s, translate .18s; }
+.pop.on, .mode button:focus-visible::after { opacity: 1; translate: -50% 0; }
+.mode button::after { content: attr(aria-label); }   /* tooltip */
+@media (hover: hover) { .mode button:hover::after { opacity: 1; translate: -50% 0; } }
 
 /* Skills: a quiet word cloud, size is the only emphasis */
 .cloud { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; font-size: .75rem; line-height: 1.5; }
@@ -84,18 +91,28 @@ p, li { text-wrap: pretty; }
 .cloud .l { font-size: 1.125rem; font-weight: 500; letter-spacing: -.02em; }
 
 /* ---------- Work column ---------- */
-.work { padding: 56px 0 40px; }
+.work { padding: 72px 0 40px; }
 .work > section + section { margin-top: 56px; }
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .head h2 { font-weight: 500; letter-spacing: -.02em; }
-.head > span, .head > a { font-size: .875rem; color: var(--muted); }
-.head > a { display: flex; align-items: center; gap: 5px; text-decoration: none; }
-.head > a:hover { color: var(--ink); }
-.head .ic { width: 14px; height: 14px; }
+.head > span { font-size: .875rem; color: var(--muted); }
 .card { border-radius: 18px; background: var(--card-bg); box-shadow: var(--card); }
+
+/* AI mode: the Markdown file takes the place of the page; the photo, the name and the buttons stay */
+.agent, :root[data-view="agent"] :is(.me-bio, .cloud, .social, .work) { display: none; }
+:root[data-view="agent"] .agent { display: block; padding: 72px 0 40px; }
+.agent .head { align-items: center; padding-bottom: 14px; }
+.agent pre, #md-file { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .875rem; }
+.agent pre { margin: 24px 0 0; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent a { text-decoration-color: var(--edge); text-underline-offset: 3px; }
+.agent a:hover { text-decoration-color: currentColor; }
+#md-file { color: var(--muted); }
+.md-copy { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 500; }
+.md-copy[hidden] { display: none; }
 
 /* Apps: icon and name, two-line description, links in the bottom right corner. The whole card opens the site. */
 .apps { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.apps:empty { min-height: 170px; }   /* room for the three cards until home.js draws them, so what is below does not jump */
 .app { position: relative; display: flex; flex-direction: column; padding: 20px; transition: box-shadow .15s; }
 .app:has(h3 a):hover { box-shadow: 0 0 0 1px var(--ring-2), var(--drop); }
 .app h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
@@ -143,12 +160,13 @@ p, li { text-wrap: pretty; }
 .cube .c-ink { fill: var(--ink); }
 #cube-dots { fill: var(--ink); }
 @media (min-width: 921px) {
+  .page { min-height: 100vh; }   /* with little text (AI mode still loading), the cube stays at the bottom, off the photo */
   .me, .cube { grid-area: 1 / 1; }
-  .work { grid-area: 1 / 2; }
+  .work, .agent { grid-area: 1 / 2; }
   .cube { align-self: end; }
 }
-@media (min-width: 921px) and (min-height: 36em) { .cube { position: sticky; bottom: 0; height: clamp(0px, 100vh - 502px, 240px); } }
-@media (min-width: 921px) and (max-width: 1140px) and (min-height: 36em) { .cube { height: clamp(0px, 100vh - 527px, 240px); } }
+@media (min-width: 921px) and (min-height: 36em) { .cube { position: sticky; bottom: 0; height: clamp(0px, 100vh - 518px, 240px); } }
+@media (min-width: 921px) and (max-width: 1140px) and (min-height: 36em) { .cube { height: clamp(0px, 100vh - 543px, 240px); } }
 
 /* ---------- Initiative and article pages ---------- */
 .wrap { width: min(100% - 2.5rem, 760px); margin-inline: auto; }
@@ -223,7 +241,7 @@ p, li { text-wrap: pretty; }
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1140px) { .page { grid-template-columns: 290px minmax(0, 1fr); gap: 40px; } }
 /* Below this, three cards side by side are too narrow for two-line descriptions: one per row */
-@media (max-width: 1279px) { .apps { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 1279px) { .apps { grid-template-columns: minmax(0, 1fr); gap: 12px; } .apps:empty { min-height: 398px; } }
 @media (min-width: 481px) and (max-width: 1279px) {
   .app { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .app h3 { grid-column: 1 / -1; }
@@ -231,11 +249,17 @@ p, li { text-wrap: pretty; }
 }
 @media (max-width: 920px) {
   .page { display: block; max-width: 640px; }
+  .prefs { top: 28px; }
+  .mode { align-self: flex-end; }
+  .mode button::after { inset: calc(100% + 8px) 0 auto auto; margin-right: -3px; translate: 0 -8px !important; }   /* below, so it covers neither the theme button nor the edge */
+  .mode button:is(:hover, :focus-visible)::after { translate: 0 !important; }
   .me { padding: 28px 0 0; }
-  .work { padding-top: 40px; }
+  .work, :root[data-view="agent"] .agent { padding-top: 40px; }
+  .agent pre { font-size: .8125rem; }
 }
 @media (max-width: 640px) {
   .app { padding: 16px; }
+  .apps:empty { min-height: 374px; }
   .job { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
   .jobs { padding-inline: 18px; }
   .track { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -247,5 +271,27 @@ p, li { text-wrap: pretty; }
   .top-left { gap: 2px; margin-left: -10px; }
   .top-right { gap: 0; }
   .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 480px) { .apps:empty { min-height: 466px; } }
+
+/* Entrance: when a page opens, its pieces fade in one after the other, from top to bottom. --i is the
+   turn of each one; whatever has no turn of its own is further down the page and comes last. The top
+   bar of the inner pages stays still. Keep the times short: the text is only readable after its turn. theme.js adds .entered at the end, so nothing fades again. */
+@keyframes fade-in { from { opacity: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root:not(.entered) :is(.prefs, .me > *, .cube, .work .head, .apps > *, .jobs, .job, .work > footer, .case > .card-vis, .case-copy > *, .story > *, .others, .detail > footer) { animation: fade-in .5s ease-out calc(.06s + var(--i, 12) * .07s) backwards; }
+  .agent { animation: fade-in .5s ease-out; }
+  .prefs, .me > :nth-child(1), .case > .card-vis { --i: 0; }
+  .me > :nth-child(2), .work > :nth-child(1) .head, .case-copy > :nth-child(1) { --i: 1; }
+  .me > :nth-child(3), .apps > :nth-child(1), .case-copy > :nth-child(2) { --i: 2; }
+  .me > :nth-child(5), .apps > :nth-child(2), .case-copy > :nth-child(3) { --i: 3; }
+  .me > :nth-child(6), .apps > :nth-child(n + 3), .case-copy > :nth-child(n + 4) { --i: 4; }
+  .cube, .work > :nth-child(2) :is(.head, .jobs), .story > :nth-child(1) { --i: 5; }
+  .work > :nth-child(2) .job:nth-child(1), .story > :nth-child(2) { --i: 6; }
+  .work > :nth-child(2) .job:nth-child(2), .story > :nth-child(3) { --i: 7; }
+  .work > :nth-child(2) .job:nth-child(3), .story > :nth-child(4) { --i: 8; }
+  .work > :nth-child(2) .job:nth-child(4), .story > :nth-child(5) { --i: 9; }
+  .work > :nth-child(2) .job:nth-child(5), .story > :nth-child(6) { --i: 10; }
+  .work > :nth-child(2) .job:nth-child(n + 6), .story > :nth-child(7) { --i: 11; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

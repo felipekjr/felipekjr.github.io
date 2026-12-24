@@ -1,10 +1,11 @@
-// Home page: PT/EN texts and the app cards, drawn from apps.json.
+// Home page: PT/EN texts, the app cards (drawn from apps.json) and the AI mode.
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
   const EN = {
     "copy": "Copy email: felipekjr@gmail.com", "copied": "Email copied",
+    "mode.human": "For humans", "mode.agent": "For AI", "md.file": "agents.en.md", "md.copy": "Copy", "md.copied": "Copied", "md.fail": "Could not load the file. Open it from the link above.",
     "bio.1": "Tech Lead @ <b>Claro S.A.</b> | Building incredible products along the way",
     "apps.title": "My startups",
     "link.site": "Visit the {app} website", "link.appstore": "{app} on the App Store", "link.googleplay": "{app} on Google Play",
@@ -25,6 +26,7 @@
   };
   const PT = {
     "copy": "Copiar e-mail: felipekjr@gmail.com", "copied": "E-mail copiado",
+    "mode.human": "Para humanos", "mode.agent": "Para IA", "md.file": "agents.md", "md.copy": "Copiar", "md.copied": "Copiado", "md.fail": "Não deu para carregar o arquivo. Abra pelo link acima.",
     "link.site": "Site: {app}", "link.appstore": "{app} na App Store", "link.googleplay": "{app} no Google Play"
   };
   $$("[data-i18n]").forEach((n) => { PT[n.dataset.i18n] ??= n.innerHTML; });
@@ -39,20 +41,47 @@
     $("#apps").innerHTML = data.apps.map((a) => {
       const site = a.links.find((l) => l.type === "site") || a.links[0];
       const links = a.links.map((l) => { const label = esc(T("link." + l.type, { app: a.name })); return `<a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"><img src="${esc(l.icon)}" alt="" width="24" height="24"></a>`; }).join("");
-      const name = `<img src="${esc(a.icon)}" alt="" width="360" height="360">${esc(a.name)}`;
+      const name = `<img src="${esc(a.icon)}" alt="" width="128" height="128">${esc(a.name)}`;
       return `<li class="card app"><h3>${site ? `<a href="${esc(site.url)}" target="_blank" rel="noopener">${name}</a>` : `<span class="name">${name}</span>`}${a.year ? `<span class="when">${esc(a.year)}</span>` : ""}</h3><p>${esc(a.tagline[lang])}</p>${links && `<div class="app-links">${links}</div>`}</li>`;
     }).join("");
   };
+
+  /* ================= AI mode: the site as one Markdown file, agents.md or agents.en.md ================= */
+  const root = document.documentElement, files = {};
+  const showAgent = async () => {
+    const on = root.dataset.view === "agent", file = T("md.file");
+    $$(".mode button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.mode === "agent") === on)));
+    $("#md-copy").textContent = T("md.copy");
+    $("#md-file").textContent = file;
+    $("#md-file").href = file;
+    if (!on) return;
+    try { files[file] ??= await fetch(file).then((r) => (r.ok ? r.text() : Promise.reject(r.status))); } catch (e) {}
+    if (file !== T("md.file")) return;   // the language changed while it loaded
+    $("#md-copy").hidden = !files[file];
+    $("#md").innerHTML = esc(files[file] ?? T("md.fail")).replace(/https:[^\s]+/g, '<a href="$&" target="_blank" rel="noopener">$&</a>');
+  };
+  $$(".mode button").forEach((b) => b.addEventListener("click", () => {
+    root.dataset.view = b.dataset.mode;
+    showAgent();
+    scrollTo(0, 0);
+    try { history.replaceState(null, "", b.dataset.mode === "agent" ? "?view=agent" : location.pathname); } catch (e) {}   // not allowed from disk
+  }));
+  $("#md-copy").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(files[T("md.file")]); } catch (x) { getSelection().selectAllChildren($("#md")); return; }   // no clipboard here: select it instead
+    b.textContent = T("md.copied");
+    setTimeout(() => { b.textContent = T("md.copy"); }, 2000);
+  });
 
   /* ================= Language ================= */
   const setLang = (l) => {
     lang = l;
     $$("[data-i18n]").forEach((n) => { n.innerHTML = T(n.dataset.i18n); });
-    $("#copy").title = T("copy");
-    $("#copy").setAttribute("aria-label", T("copy"));
+    $$("[data-tip]").forEach((n) => { n.setAttribute("aria-label", T(n.dataset.tip)); if (!n.dataset.mode) n.title = T(n.dataset.tip); });   // the mode buttons draw their own tooltip
     document.documentElement.lang = l === "en" ? "en" : "pt-BR";
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     renderApps();
+    showAgent();
   };
   $$(".lang button").forEach((b) => b.addEventListener("click", () => {
     setLang(b.dataset.lang);

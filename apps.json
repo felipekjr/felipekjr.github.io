@@ -4,7 +4,7 @@
       "id": "mindforest",
       "name": "MindForest",
       "year": 2025,
-      "icon": "assets/apps/mindforest.png",
+      "icon": "assets/apps/mindforest.webp",
       "tagline": {
         "pt": "Saúde mental que se mede e se cultiva, em empresas e escolas",
         "en": "Mental health you can measure and grow, at work and at school"
@@ -19,7 +19,7 @@
       "id": "oppi",
       "name": "Oppi Edu",
       "year": 2026,
-      "icon": "assets/apps/oppi.png",
+      "icon": "assets/apps/oppi.webp",
       "tagline": {
         "pt": "Gestão escolar moderna e descomplicada",
         "en": "Modern, hassle-free school management"
@@ -30,7 +30,7 @@
       "id": "cuppi-cafe",
       "name": "Cuppi Café",
       "year": 2026,
-      "icon": "assets/apps/cuppi-cafe.png",
+      "icon": "assets/apps/cuppi-cafe.webp",
       "tagline": {
         "pt": "Festivais de cafeterias no celular: mapa, votação e selos",
         "en": "Café festivals on your phone: a map, voting and stamps"

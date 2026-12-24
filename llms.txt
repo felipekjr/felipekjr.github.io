@@ -1,0 +1,16 @@
+# Felipe Rodrigues
+
+> Líder Técnico na Claro S.A., em Natal, Brasil. Constrói três startups: MindForest, Oppi Edu e Cuppi Café.
+
+## Para IA
+
+- [Versão para IA](https://felipekjr.github.io/agents.md): experiência, startups, iniciativas, formação e contato, em Markdown.
+- [Version for AI](https://felipekjr.github.io/agents.en.md): the same content in English, in Markdown.
+
+## Páginas
+
+- [Home](https://felipekjr.github.io/): site em português e inglês.
+- [Pix Automático](https://felipekjr.github.io/iniciativas/pix-automatico.html): produto, jornadas, desafio e arquitetura.
+- [Plataforma multi-tenant](https://felipekjr.github.io/iniciativas/multi-tenant.html): provisionamento AWS em self-service.
+- [Arquitetura multi-package](https://felipekjr.github.io/iniciativas/multi-package.html): Clean Architecture no app Claro Pay.
+- [Flutter Flavors](https://felipekjr.github.io/artigos/flutter-flavors.html): artigo sobre variantes de build no Android e no iOS.

@@ -12,6 +12,8 @@
   apply();
   document.addEventListener("DOMContentLoaded", () => {
     apply();
+    // The entrance in style.css runs once: without this, the app cards would fade again on every language change.
+    Promise.allSettled(document.getAnimations().filter((x) => x.animationName === "fade-in").map((x) => x.finished)).then(() => root.classList.add("entered"));
     document.getElementById("theme").addEventListener("click", () => {
       theme = theme === "dark" ? "light" : "dark";
       try { localStorage.setItem("theme", theme); } catch (e) {}

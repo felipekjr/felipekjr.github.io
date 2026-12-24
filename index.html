@@ -12,22 +12,30 @@
 <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" hreflang="pt-BR" href="agents.md" title="Versão para IA">
+<link rel="alternate" type="text/markdown" hreflang="en" href="agents.en.md" title="Version for AI">
 <title>Felipe Rodrigues</title>
-<script src="assets/theme.js?v=65"></script>
+<script>if (new URLSearchParams(location.search).get("view") === "agent") document.documentElement.dataset.view = "agent";</script>
+<script src="assets/theme.js?v=74"></script>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=65">
+<link rel="stylesheet" href="assets/style.css?v=74">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="page">
+  <div class="prefs">
+    <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </div>
   <header class="me">
     <div class="me-top">
-      <img class="portrait" src="assets/felipe.jpg" alt="Foto de Felipe Rodrigues" width="480" height="480">
-      <div class="prefs">
-        <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
-        <div class="lang" role="group" aria-label="Idioma / Language">
-          <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
-          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
-        </div>
+      <img class="portrait" src="assets/felipe.webp" alt="Foto de Felipe Rodrigues" width="240" height="240">
+      <div class="mode" role="group" aria-label="Modo / Mode">
+        <button type="button" data-mode="human" data-tip="mode.human" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg></button>
+        <button type="button" data-mode="agent" data-tip="mode.agent" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8ZM19 3v4M21 5h-4"/></svg></button>
       </div>
     </div>
     <h1>Felipe Rodrigues</h1>
@@ -56,19 +64,19 @@
     </ul>
     <nav class="social" aria-label="Social">
       <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-      <span class="copy"><button type="button" id="copy" aria-label="Copiar e-mail: felipekjr@gmail.com" title="Copiar e-mail: felipekjr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></button><span class="pop" id="pop" role="status"></span></span>
+      <span class="copy"><button type="button" id="copy" data-tip="copy" aria-label="Copiar e-mail: felipekjr@gmail.com" title="Copiar e-mail: felipekjr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></button><span class="pop" id="pop" role="status"></span></span>
     </nav>
   </header>
 
   <main class="work">
     <section aria-labelledby="h-apps">
-      <div class="head"><h2 id="h-apps" data-i18n="apps.title">Minhas startups</h2><span>3</span></div>
+      <div class="head"><h2 id="h-apps" data-i18n="apps.title">Minhas startups</h2></div>
       <ul class="apps" id="apps"></ul>
       <noscript><p><a href="https://mindforest.com.br">MindForest</a>, Oppi Edu, <a href="https://cuppicafe.app.br">Cuppi Café</a></p></noscript>
     </section>
 
     <section aria-labelledby="h-cv">
-      <div class="head"><h2 id="h-cv" data-i18n="cv.title">Experiência</h2><a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      <div class="head"><h2 id="h-cv" data-i18n="cv.title">Experiência</h2></div>
       <ol class="card jobs">
         <li class="job">
           <span class="when" data-i18n="x1.when">2026 – hoje</span>
@@ -145,14 +153,19 @@
 
     <footer class="end">© <span id="year">2026</span> Felipe Rodrigues, <span data-i18n="place">Natal, Brasil</span></footer>
   </main>
+  <!-- AI mode (?view=agent): home.js shows agents.md or agents.en.md here, in place of the page -->
+  <section class="agent" id="agent" aria-label="Markdown">
+    <div class="head"><a id="md-file" href="agents.md" target="_blank" rel="noopener">agents.md</a><button type="button" class="md-copy" id="md-copy" aria-live="polite">Copiar</button></div>
+    <pre id="md"></pre>
+  </section>
   <div class="cube" id="cube" aria-hidden="true"></div>
 </div>
 
 <!-- Copy of apps.json, used when the file can't be fetched (index.html opened from disk). apps.json always wins. -->
 <script type="application/json" id="apps-data">
-{"apps":[{"id":"mindforest","name":"MindForest","year":2025,"icon":"assets/apps/mindforest.png","tagline":{"pt":"Saúde mental que se mede e se cultiva, em empresas e escolas","en":"Mental health you can measure and grow, at work and at school"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://mindforest.com.br"},{"type":"appstore","icon":"assets/icons/appstore.svg","url":"https://apps.apple.com/br/app/mindforest/id6468977439"},{"type":"googleplay","icon":"assets/icons/googleplay.svg","url":"https://play.google.com/store/apps/details?id=br.com.mindforest"}]},{"id":"oppi","name":"Oppi Edu","year":2026,"icon":"assets/apps/oppi.png","tagline":{"pt":"Gestão escolar moderna e descomplicada","en":"Modern, hassle-free school management"},"links":[]},{"id":"cuppi-cafe","name":"Cuppi Café","year":2026,"icon":"assets/apps/cuppi-cafe.png","tagline":{"pt":"Festivais de cafeterias no celular: mapa, votação e selos","en":"Café festivals on your phone: a map, voting and stamps"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://cuppicafe.app.br"}]}]}
+{"apps":[{"id":"mindforest","name":"MindForest","year":2025,"icon":"assets/apps/mindforest.webp","tagline":{"pt":"Saúde mental que se mede e se cultiva, em empresas e escolas","en":"Mental health you can measure and grow, at work and at school"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://mindforest.com.br"},{"type":"appstore","icon":"assets/icons/appstore.svg","url":"https://apps.apple.com/br/app/mindforest/id6468977439"},{"type":"googleplay","icon":"assets/icons/googleplay.svg","url":"https://play.google.com/store/apps/details?id=br.com.mindforest"}]},{"id":"oppi","name":"Oppi Edu","year":2026,"icon":"assets/apps/oppi.webp","tagline":{"pt":"Gestão escolar moderna e descomplicada","en":"Modern, hassle-free school management"},"links":[]},{"id":"cuppi-cafe","name":"Cuppi Café","year":2026,"icon":"assets/apps/cuppi-cafe.webp","tagline":{"pt":"Festivais de cafeterias no celular: mapa, votação e selos","en":"Café festivals on your phone: a map, voting and stamps"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://cuppicafe.app.br"}]}]}
 </script>
-<script src="assets/home.js?v=65"></script>
-<script src="assets/cube.js?v=65"></script>
+<script src="assets/home.js?v=74"></script>
+<script src="assets/cube.js?v=74"></script>
 </body>
 </html>
