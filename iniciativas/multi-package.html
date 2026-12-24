@@ -6,24 +6,28 @@
 <meta name="description" content="Desenho da nova arquitetura modular do app Claro Pay, com foco em escalabilidade, manutenibilidade e estabilidade do sistema.">
 <meta property="og:title" content="Arquitetura multi-package do app. · Felipe Rodrigues">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%234fd1c1' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <title>Arquitetura multi-package do app. · Felipe Rodrigues</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=14">
+<script src="../assets/theme.js?v=65"></script>
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=65">
 </head>
 <body class="detail">
-<div class="ambient" aria-hidden="true"><i class="ambient-glow"></i><i class="ambient-beam"></i></div>
-
-<header class="wrap top">
-  <a class="who" href="../index.html"><img class="avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBMRXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAYKADAAQAAAABAAAAYAAAAAD/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwACAgICAgIDAgIDBAMDAwQFBAQEBAUHBQUFBQUHCAcHBwcHBwgICAgICAgICgoKCgoKCwsLCwsNDQ0NDQ0NDQ0N/9sAQwECAgIDAwMGAwMGDQkHCQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0N/90ABAAG/9oADAMBAAIRAxEAPwD8eAv7xx/tN/OnOCflAq0Isyv3+Zv51Y8ldvHWgDPEXGaTY6/T0q/5YxgdfSnJbSSuscSM8jkKqoCxJPAAA6k0AZ7Jx6U6PTr66Oy1t5pSBk7EZsD14B4960vF9tceDtGtLiV/K1S7ZiYWT5rdAQF5OVDNyTnlcYAzkjz3UpjpflXel69Ld3Lgl2hkZWEjKC2OdxXJxuJ5x0oKSOmubWazm+z3PyTDBMZ+8uemfTPYdapSKxJ7EV5wuo3lvObx5WkuGbcxcliwPXcTyfxru7nX7O4sob6KJy21VlBIGHAA7ZJB9aBWHsDggdDVNlAYmpbPULbUUJgOGX7yHgj/ABp0i5zgUCKT8DOarg/vE/3h/OrDjrUCcSL/ALw/nQB//9D8jWiIlfb6t/OrMSNjJ71KEUu5H95v51bhiHbpQMpeUpJata/j1fw7e2Graa39lTWFosrneZbiRrro+wcIShygI4XB6nJheMDkdq5TxtrGoPLDaJKILBCrSmPG4zSgBnJJ3uQqg8nHbpQOJneKdb/4Sm8t7jUl8uC3wqxs3zLGp5BySd7HJY/jXX/D/wCCPjn4pWOqeIfCVkU0y2EpjdkDbiM/KhbpgYycjFfaH7IX7CfhL43+Ebb4geMNXvfKF4yTafDiNJPLOdjkjeCRgnBwQRj1r9F/iJp/iT9n7Q7PS/h/8PY9W8JGI24/sgETWT44ae3jikkeNieZIw7ccjmocuxoodWfz3698EfE2l6zd6ZZlbsQwR3Uco482KUAggZJ4zgjPUYrzyTT7/TYZbW7KxFGw8bAbsj0OMjFfqP4X+F/xD8QeLL/AMRalot1Z6XHYGxhlu4ntDM81w9zK6RS4lVEJEcYYDgZr5D/AGk/hwfDOpLqturJuJEq4xkdm+ooUtbClHqj5m0u6aO8jwfmZwM+qngj3r0KRcduleYWG8XKSRgtsYMdvsa9Vby5ohIhyrAMp9jVmbMadSCT61SUHzFI6Bh/OtaVeCKoBQHXH95f50CP/9H8oI1Uswzg7j/OrsIIbDVmpu3s3bcf51qQuHA9aALDqFG7bu746ZrI0PwNrHxq+IOl6Zp+nmwh1bWrLQzLvVo4FZkjbHOXKqQc/nWySSuOtfrf+wV4A8I6h8H7XW00u2nvIfGrXN9eFU8+3kgKPbKGI3bGJBIB7jtSbsXDV2PSPir8G/EHwt8B6Z4D+EcuvC206GUuLG/WzEk5G95p5Apld5WGBjIUYAAA44P9k3RPi9Nq8mp/EO81xbSEORb3eoz3O1vmGxxKMOGABLL0zX6ceKNMh1G3ZpOCvf0xXl1x4m8O+HbXyri4MBn3xJKIGlDFVyxZh8qKOmWPJ6Vkzddz8dfjf4+8d+Mfit4i8DPq1/puk6W8rx29hMYXuhEC4QSKNyE8DjOT2FfG/iLS7jxJptxpwg1uwvbaIyNDql1JfRSRnO4BpAGRwf8AaNfbEkWn+MP2lr2PQne9h1K7lj3rEyPFNCm4ttIB8sgfe6HOM1s/HzTYNIs5Y2jRZVRkZgoVsgcjjFO9hNXPxW8sx3PkQh1dWCnJ53g4OCMcZ6V64IfIt0hRcKihfyFZ9v4eik1Aahyojllk2kY3HzDtOfTitq4J5rU52YspGSKoH/WL3+Yfzq/PjJ96zz/rFI7MP50CP//S/JMSESv/ALxH61ehcbwQelZO8b2Of4j/ADqzG56igDfRy1fRXwN/am8c/A2+0vwPZzWv/CJa9r9jcakk0QaWJ1kRWeKQYZCyqobO4YHQHmvmOKY5zTrq2tr+JUuVLBWDKQcEEdwaGhp2Z/VBd+MtN1jwvd6rpLreyR2jXCQRvy52blXI/vcDOK/OLxB8KfHHjO0Hjn4tprE03mGW00221COw0+3VX3RosKkM/QAmRtzclgAcV5BrHi74o/s3nTj4mv7pvDus6ZplzpGqqpeOS3lhjlNvKQCFlQvswcFgMjqa968T/tK/BT4weDbnwz4hkL2qQRvLMJPKcSjG0xFcMGzySCMCsdTqTR8E2Xhrx74d+Nd34j+HE11ZapPLLdmG8lW5tJWGXaAz5ynmDIVsEZIHStr9pr4ixXRke6xDc/Z0aeHIJSV0BYHHUhsiqPjH4+/D7wVpuo+HvBtuIXt03W00fzNKcY3Mx5yD69a+JtY1zXPidqU2p6nI0cDEGeQD/WMOy9ucc+lNJvciUktixY3MtxpdrLNF5LeUAVzkn3PueuKoXLKckda1bgbUCDhVAAH0rCmO1iD0rUwM2bBz61n9JF/3h/Or8wwCRWf/ABqB13D+YoEf/9P8exLiR/8Aeb+ZqzFNyATVCSAwGWW7kWHDHCMfnJyeMdvxrMvfEX2KMCwjVXIwXb5mz7Z/+tQB132mJHCSuqM3RSfmP4da0/D2p+E7zxPo2meI7m4g0SbUrNdUubdtkq2LTKLgxnBIITdz1A5HNePWN5JulkkYmSYHczHJx2qpazMrMsh+YMSD7GgaP66fGXgLwN428E2/hO7srfU/DkthBb20Mv76NrVI1WEqxyT8gUh85PXOa/JT4o/8E4RZXNzqPw18U3Om20jMy2N7GZ0Uf3VkDq2B0G4MfeuG/ZJ/4KED4ZaPZ/C34zrcXvhuzAh0zWIVM11YRc7YZYwN0sK9EIO5BxhhjH6kR/tFfs9+O/DMlxo3jnQbqKSM4SS+jtpxkdGimMcgP1WsndM6E4yR/P3d/s7avY+KW0LUb9dTmhk2S/Z0Kx/L2LEn8RVj4m+Fv+EM0UWdrKLKSJQylQMArztI7g9K+8PGXxQ+BvgjVNR1WfX9MkYFvJhspRdzOx9BFu6+p496/L/4w/Fef4la3LLZQta6ajfukf7746M3p9Kau3chtJGFp3iq3v0W3vf3M2Mbj9xj9e1X5efmU7h2x3rylAM89K1LXUL20GInJTurHj/634VoZHaSscEZrPIxIp/2h/OoItVgnwsmI3PbOR+dTkgupBBBZen1oA//1Pw/1fUJru7klbhd7Yx9axt3moQfrUtw/mLcA/eRifqM1Qt33oRnpQBZhmK8A8qetWGcBvMGKzlID/WpvMyuDQBM7q+CeM/pVRgDzgYpSy4xmoywAxn9aAAgEEhQKj2nr/8AWFPLZOKafyFAAAowB1oaT+FaaWABA5psf3snrQBMAFXJPPr7VYs76SCZBnchdcr+NVpmCR571BEPnjz13D+dAH//2Q==" alt="" width="96" height="96"><span class="name">Felipe Rodrigues</span></a>
-  <div class="top-right">
-    <a class="btn btn-ghost btn-sm" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Trajetória</span></a>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="pt" aria-pressed="true">PT<span class="flag" aria-hidden="true">🇧🇷</span></button>
-      <button type="button" data-lang="en" aria-pressed="false">EN<span class="flag" aria-hidden="true">🇺🇸</span></button>
+<header class="top">
+  <div class="wrap">
+    <div class="top-left">
+      <a class="btn btn-ghost btn-sm" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Voltar</span></a>
+      <a class="who" href="../index.html"><img class="avatar" src="data:image/jpeg;base64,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" alt="" width="96" height="96"><span class="name">Felipe Rodrigues</span></a>
+    </div>
+    <div class="top-right">
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -50,10 +54,42 @@
     </div>
   </article>
 
-  <!-- Relato pessoal: substitua o parágrafo .placeholder pelo seu texto (pode usar vários <p>). Para o inglês, edite "story.p" no EN abaixo. -->
   <section class="story">
-    <h2 class="serif" data-i18n="story.h">Relato</h2>
-    <p class="placeholder" data-i18n="story.p">Em breve: um relato pessoal sobre esta iniciativa.</p>
+    <h2 data-i18n="c.h">Desafio</h2>
+    <p data-i18n="c.p">O app reúne Pix, cartões, extrato e recarga. Com tudo num projeto só, uma mudança numa área pode afetar as outras. A nova arquitetura precisava deixar o app crescer sem perder estabilidade.</p>
+    <h2>Clean Architecture</h2>
+    <p data-i18n="l.p">Cada funcionalidade virou um pacote. Dentro de cada pacote usei Clean Architecture, com quatro camadas:</p>
+    <ul>
+      <li data-i18n="l.1"><b>Domínio.</b> Entidades e casos de uso. É a regra de negócio, sem saber de tela, rede ou Flutter.</li>
+      <li data-i18n="l.2"><b>Dados.</b> Cumpre os contratos que o domínio define: busca nas APIs e converte a resposta em entidades.</li>
+      <li data-i18n="l.3"><b>Apresentação.</b> Guarda o estado da tela e chama os casos de uso.</li>
+      <li data-i18n="l.4"><b>Interface.</b> Páginas e componentes, que mostram o estado e avisam o que a pessoa fez.</li>
+    </ul>
+    <figure>
+      <div class="card-vis">
+      <svg class="vis" viewBox="0 0 300 276" aria-hidden="true">
+      <path class="ln dash" d="M18 6h264a12 12 0 0 1 12 12v180a12 12 0 0 1-12 12H18a12 12 0 0 1-12-12V18a12 12 0 0 1 12-12z"/>
+      <path class="ln" d="M150 210v18"/>
+      <path class="al flow" d="M82 74v15M82 134v15M218 134v15"/>
+      <path class="al" d="M77 86l5 5 5-5M77 146l5 5 5-5M213 146l5 5 5-5"/>
+      <text x="150" y="22" data-i18n="v.e">dentro de cada pacote</text>
+      <rect class="b" x="22" y="36" width="256" height="38" rx="8"/><text class="ta" x="150" y="48" data-i18n="v.1">interface</text><text class="tc" x="150" y="62.5" data-i18n="v.1t">páginas e componentes</text>
+      <rect class="b" x="22" y="96" width="120" height="38" rx="8"/><text class="ta" x="82" y="108" data-i18n="v.2">apresentação</text><text class="tc" x="82" y="122.5" data-i18n="v.2t">estado da tela</text>
+      <rect class="b" x="158" y="96" width="120" height="38" rx="8"/><text class="ta" x="218" y="108" data-i18n="v.3">dados</text><text class="tc" x="218" y="122.5" data-i18n="v.3t">modelos e APIs</text>
+      <rect class="a" x="22" y="156" width="256" height="40" rx="8"/><text class="ta" x="150" y="169" data-i18n="v.4">domínio</text><text class="tc" x="150" y="183.5" data-i18n="v.4t">entidades e casos de uso</text>
+      <rect class="b" x="6" y="228" width="288" height="40" rx="8"/><text class="ta" x="150" y="241" data-i18n="v.5">pacotes compartilhados</text><text class="tc" x="150" y="255.5" data-i18n="v.5t">core · rede · autenticação</text>
+      </svg>
+      </div>
+      <figcaption data-i18n="v.cap">Visão simplificada: as setas mostram quem depende de quem.</figcaption>
+    </figure>
+    <p data-i18n="l.r">As dependências apontam sempre para o domínio, e ele não conhece as outras camadas. Assim dá para trocar uma API ou refazer uma tela sem mexer na regra de negócio.</p>
+    <p data-i18n="l.g">Também publiquei no GitHub <a href="https://github.com/felipekjr/flutter_clean_arch_setup" target="_blank" rel="noopener">um gerador dessa estrutura</a> para projetos Flutter.</p>
+    <h2 data-i18n="k.h">Decisões</h2>
+    <ul>
+      <li data-i18n="k.1"><b>Um pacote por funcionalidade.</b> Cada área evolui no seu pacote, e o app principal só junta as partes.</li>
+      <li data-i18n="k.2"><b>Base compartilhada.</b> Rede e autenticação ficam em pacotes comuns, sem código repetido.</li>
+      <li data-i18n="k.3"><b>Regra testável.</b> O domínio é testado sem tela nem rede. Isso facilita o TDD, que ensinei ao time.</li>
+    </ul>
   </section>
 
   <nav class="others" aria-label="Outras iniciativas">
@@ -61,8 +97,6 @@
     <ul>
           <li><a href="pix-automatico.html"><span data-i18n="o.pix-automatico">Pix Automático</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="multi-tenant.html"><span data-i18n="o.multi-tenant">Plataforma multi-tenant</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-          <li><a href="carteira-cartoes.html"><span data-i18n="o.carteira-cartoes">Carteira de cartões</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-          <li><a href="conta-turbinada.html"><span data-i18n="o.conta-turbinada">Conta Turbinada</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
     </ul>
   </nav>
 </main>
@@ -73,25 +107,45 @@
     <nav aria-label="Social">
       <a href="https://github.com/felipekjr" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://medium.com/@felipekjr" target="_blank" rel="noopener">Medium</a>
     </nav>
   </div>
 </footer>
 
 <script>
   window.EN = {
-    "back": "Career",
+    "back": "Back",
     "title": "Multi-package <em>app architecture.</em>",
     "summary": "Design of the new modular architecture for the Claro Pay app, focused on scalability, maintainability and system stability.",
-    "story.h": "Story",
-    "story.p": "Coming soon: a personal account of this initiative.",
+    "c.h": "Challenge",
+    "c.p": "The app brings together Pix, cards, statements and top-ups. With everything in a single project, a change in one area can affect the others. The new architecture had to let the app grow without losing stability.",
+    "l.p": "Each feature became a package. Inside every package I used Clean Architecture, with four layers:",
+    "l.1": "<b>Domain.</b> Entities and use cases. This is the business rule, unaware of screens, network or Flutter.",
+    "l.2": "<b>Data.</b> Fulfills the contracts the domain defines: it calls the APIs and turns the response into entities.",
+    "l.3": "<b>Presentation.</b> Holds the screen state and calls the use cases.",
+    "l.4": "<b>Interface.</b> Pages and components, which show the state and report what the person did.",
+    "v.e": "inside each package",
+    "v.1": "interface",
+    "v.1t": "pages and components",
+    "v.2": "presentation",
+    "v.2t": "screen state",
+    "v.3": "data",
+    "v.3t": "models and APIs",
+    "v.4": "domain",
+    "v.4t": "entities and use cases",
+    "v.5": "shared packages",
+    "v.5t": "core · network · auth",
+    "v.cap": "Simplified view: the arrows show who depends on whom.",
+    "l.r": "Dependencies always point to the domain, and it knows nothing about the other layers. That way an API can be replaced, or a screen rebuilt, without touching the business rule.",
+    "l.g": "I also published <a href=\"https://github.com/felipekjr/flutter_clean_arch_setup\" target=\"_blank\" rel=\"noopener\">a generator for this structure</a> on GitHub, for Flutter projects.",
+    "k.h": "Decisions",
+    "k.1": "<b>One package per feature.</b> Each area evolves in its own package, and the main app only puts the parts together.",
+    "k.2": "<b>Shared foundation.</b> Network and authentication live in common packages, with no repeated code.",
+    "k.3": "<b>Testable rules.</b> The domain is tested without screens or network. That makes TDD easier, which I taught the team.",
     "others.h": "Other initiatives",
     "o.pix-automatico": "Pix Automático",
     "o.multi-tenant": "Multi-tenant platform",
-    "o.carteira-cartoes": "Credit card wallet",
-    "o.conta-turbinada": "Conta Turbinada",
   };
 </script>
-<script src="../assets/detail.js"></script>
+<script src="../assets/detail.js?v=65"></script>
 </body>
 </html>

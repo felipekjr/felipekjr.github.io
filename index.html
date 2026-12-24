@@ -3,380 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Felipe Rodrigues, Líder Técnico na Claro S.A. Trajetória, áreas de atuação e contato.">
-<meta property="og:title" content="Felipe Rodrigues · Líder Técnico">
-<meta property="og:description" content="Líder técnico e arquiteto de software. Sistemas são construídos por pessoas: direção técnica clara e times que entregam com autonomia.">
+<meta name="description" content="Felipe Rodrigues, Líder Técnico @ Claro S.A. Construindo MindForest, Oppi Edu e Cuppi Café. Apps, experiência e contato.">
+<meta property="og:title" content="Felipe Rodrigues">
+<meta property="og:description" content="Líder Técnico @ Claro S.A. | Criando produtos incríveis durante a jornada">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://felipekjr.github.io/">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%234fd1c1' stroke-width='3'/%3E%3C/svg%3E">
-<!-- page:start -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Felipe Rodrigues</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<script src="assets/theme.js?v=65"></script>
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=65">
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><i class="ambient-glow"></i><i class="ambient-beam"></i></div>
-
-<main>
-  <header class="wrap masthead">
-    <div class="who">
-      <figure class="portrait"><img src="assets/felipe.jpg" alt="Foto de Felipe Rodrigues" width="480" height="480"></figure>
-      <div>
-        <h1 class="serif name-title">Felipe Rodrigues</h1>
-        <p class="eyebrow role" data-i18n="role">Líder Técnico · Claro S.A. · Natal, BR</p>
+<div class="page">
+  <header class="me">
+    <div class="me-top">
+      <img class="portrait" src="assets/felipe.jpg" alt="Foto de Felipe Rodrigues" width="480" height="480">
+      <div class="prefs">
+        <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" id="lang-pt" data-lang="pt" aria-pressed="true">PT<span class="flag" aria-hidden="true">🇧🇷</span></button>
-      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN<span class="flag" aria-hidden="true">🇺🇸</span></button>
+    <h1>Felipe Rodrigues</h1>
+    <div class="me-bio">
+      <p data-i18n="bio.1">Líder Técnico @ <b>Claro S.A.</b> | Criando produtos incríveis durante a jornada</p>
     </div>
-    <p class="bio" data-i18n="about.q">“Sistemas são construídos por pessoas. Meu trabalho é dar direção técnica clara e formar times que entregam com autonomia, em produtos usados por milhões.”</p>
+    <h2 class="sr" data-i18n="sk.title">Competências</h2>
+    <ul class="cloud">
+      <li class="l" data-i18n="k.lead">Liderança</li>
+      <li class="m">Clean Architecture</li>
+      <li class="l">AWS</li>
+      <li>SQS</li>
+      <li class="m" data-i18n="k.micro">Microsserviços</li>
+      <li>Lambda</li>
+      <li class="m">Flutter</li>
+      <li>C4 Model</li>
+      <li class="l" data-i18n="k.prod">Produto</li>
+      <li class="m" data-i18n="k.dist">Sistemas distribuídos</li>
+      <li class="m">CI/CD</li>
+      <li>ECS</li>
+      <li data-i18n="k.events">Eventos</li>
+      <li class="m" data-i18n="k.obs">Observabilidade</li>
+      <li>DynamoDB</li>
+      <li class="m">Android</li>
+      <li class="m">iOS</li>
+    </ul>
+    <nav class="social" aria-label="Social">
+      <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <span class="copy"><button type="button" id="copy" aria-label="Copiar e-mail: felipekjr@gmail.com" title="Copiar e-mail: felipekjr@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></button><span class="pop" id="pop" role="status"></span></span>
+    </nav>
   </header>
 
-  <!-- Career: intro on the left, timeline on the right -->
-  <section class="block intro" id="trajetoria">
-    <div class="wrap xp-grid">
-      <aside class="xp-side">
-        <span class="eyebrow" data-i18n="side.edu">Formação</span>
-        <ul class="edu-grid">
-          <li><span class="t" data-i18n="e1.t">Bacharelado em Tecnologia da Informação</span><span class="d">UFRN · 2018 – 2022</span></li>
-          <li><span class="t" data-i18n="e2.t">Técnico em Informática</span><span class="d">IFRN · 2014 – 2017</span></li>
-        </ul>
+  <main class="work">
+    <section aria-labelledby="h-apps">
+      <div class="head"><h2 id="h-apps" data-i18n="apps.title">Minhas startups</h2><span>3</span></div>
+      <ul class="apps" id="apps"></ul>
+      <noscript><p><a href="https://mindforest.com.br">MindForest</a>, Oppi Edu, <a href="https://cuppicafe.app.br">Cuppi Café</a></p></noscript>
+    </section>
 
-        <span class="eyebrow find-title" data-i18n="side.find">Onde me encontrar</span>
-        <ul class="find">
-          <li><a class="ico" href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.2v.1M10.5 17.5v-8M10.5 12.8c0-1.9 1.3-3.3 3.2-3.3 2 0 3.3 1.4 3.3 3.5v4.5"/></svg></a></li>
-          <li><a class="ico" href="https://medium.com/@felipekjr" target="_blank" rel="noopener" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24"><path d="M4 7h3l5 8 5-8h3M7 7v10M17 7v10M4 17h3M17 17h3"/></svg></a></li>
-          <li><button class="ico" type="button" id="copy-email-side" aria-label="Copiar e-mail" title="felipekjr@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span class="tip" data-i18n="cta.copied">Copiado!</span></button></li>
-        </ul>
-      </aside>
-
-      <ol class="tl" id="timeline">
-        <li>
-          <div class="when"><span class="now" data-i18n="xp.now">Atual</span></div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x1.role">Líder Técnico</span><span class="org">Claro S.A.</span></div>
-            <p data-i18n="x1.d">Liderança técnica em plataformas de pagamento do grupo Claro, alinhando decisões de arquitetura, cultura de engenharia e estratégia de negócio.</p>
-            <ul class="tags"><li>payments</li><li>pix</li><li>aws</li><li data-i18n="tag.lead">liderança</li></ul>
+    <section aria-labelledby="h-cv">
+      <div class="head"><h2 id="h-cv" data-i18n="cv.title">Experiência</h2><a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></div>
+      <ol class="card jobs">
+        <li class="job">
+          <span class="when" data-i18n="x1.when">2026 – hoje</span>
+          <div>
+            <h3><b data-i18n="x1.role">Líder Técnico</b><span>&nbsp;| Claro S.A.</span></h3>
+            <p data-i18n="x1.d">Liderança técnica em Pix, Open Finance e Cartão de Crédito na Claro.</p>
           </div>
         </li>
-        <li>
-          <div class="when">2024 – 2026</div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x2.role">Arquiteto de Software e Tech Lead</span><span class="org">Claro Pay</span></div>
-            <p data-i18n="x2.d">Arquitetura e liderança técnica de uma plataforma financeira com 11M+ transações Pix por mês, em ecossistemas de pagamento B2C e B2B.</p>
-            <ul class="pts" data-i18n="x2.pts">
-              <li>Liderou a implementação end-to-end do <a class="ini" href="iniciativas/pix-automatico.html">Pix Automático</a>, do desenho da arquitetura ao rollout em produção.</li>
-              <li>Definiu arquiteturas cloud-native resilientes para serviços críticos de pagamento em ambiente regulado (BACEN).</li>
-              <li>Projetou uma <a class="ini" href="iniciativas/multi-tenant.html">plataforma multi-tenant de auto-provisionamento AWS</a> para clientes B2B.</li>
-              <li>Atuou junto às áreas de negócio da Claro S.A., integrando pagamentos aos sistemas core e faturadores.</li>
+        <li class="job">
+          <span class="when">2024 – 2026</span>
+          <div>
+            <h3><b data-i18n="x2.role">Arquiteto de Software e Tech Lead</b><span>&nbsp;| Claro Pay</span></h3>
+            <p data-i18n="x2.d">Arquitetura e liderança técnica de uma plataforma financeira com mais de <b>11 milhões</b> de transações Pix por mês.</p>
+            <ul data-i18n="x2.pts">
+              <li>Liderei tecnicamente <b>10</b> engenheiros sêniores: padrões de arquitetura, design reviews e qualidade.</li>
+              <li>Liderei o <a href="iniciativas/pix-automatico.html">Pix Automático</a> de ponta a ponta, da arquitetura ao rollout em produção.</li>
+              <li>Projetei uma <a href="iniciativas/multi-tenant.html">plataforma multi-tenant</a> que provisiona infraestrutura AWS em self-service para clientes B2B.</li>
+              <li>Defini arquiteturas cloud-native para serviços críticos, em ambiente regulado pelo BACEN.</li>
             </ul>
-            <ul class="tags"><li>aws</li><li>quarkus</li><li>microservices</li><li>event-driven</li></ul>
           </div>
         </li>
-        <li>
-          <div class="when">2023 – 2024</div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x3.role">Especialista Técnico III</span><span class="org">Claro Pay</span></div>
-            <ul class="pts" data-i18n="x3.pts">
-              <li>Evoluiu a arquitetura do banco digital, com integração segura a cartão, Pix, recarga e extrato.</li>
-              <li>Liderança técnica de 10 engenheiros sêniores: padrões arquiteturais, design reviews e qualidade.</li>
-              <li>Integração da <a class="ini" href="iniciativas/carteira-cartoes.html">carteira de cartões de crédito</a> ao banco digital.</li>
+        <li class="job">
+          <span class="when">2023 – 2024</span>
+          <div>
+            <h3><b data-i18n="x3.role">Especialista Técnico III</b><span>&nbsp;| Claro Pay</span></h3>
+            <ul data-i18n="x3.pts">
+              <li>Evoluí a arquitetura do banco digital, com integração segura a cartão, Pix, recarga e extrato.</li>
+              <li>Integrei a carteira de cartões de crédito ao app.</li>
             </ul>
-            <ul class="tags"><li>flutter</li><li>fintech</li><li>architecture</li></ul>
           </div>
         </li>
-        <li>
-          <div class="when">2022 – 2023</div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x4.role">Especialista Técnico</span><span class="org">MJV Technology &amp; Innovation</span></div>
-            <ul class="pts" data-i18n="x4.pts">
-              <li>Desenhou a nova <a class="ini" href="iniciativas/multi-package.html">arquitetura multi-package</a> do app Claro Pay.</li>
-              <li>Desenvolveu e lançou a <a class="ini" href="iniciativas/conta-turbinada.html">Conta Turbinada</a>.</li>
-              <li>Mentorou mais de 5 desenvolvedores em TDD e Clean Architecture.</li>
+        <li class="job">
+          <span class="when">2022 – 2023</span>
+          <div>
+            <h3><b data-i18n="x4.role">Especialista Técnico</b><span>&nbsp;| MJV Technology &amp; Innovation</span></h3>
+            <ul data-i18n="x4.pts">
+              <li>Desenhei a <a href="iniciativas/multi-package.html">arquitetura multi-package</a> do app Claro Pay.</li>
+              <li>Desenvolvi e lancei a Conta Turbinada.</li>
+              <li>Mentorei desenvolvedores em TDD e Clean Architecture.</li>
             </ul>
-            <ul class="tags"><li>flutter</li><li>tdd</li><li>clean architecture</li></ul>
           </div>
         </li>
-        <li>
-          <div class="when">2021 – 2022</div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x5.role">Líder Técnico</span><span class="org">LogAp I.T. Solutions</span></div>
-            <p data-i18n="x5.d">APIs REST com .NET 5 e Spring Boot, apps em Flutter, React Native e Xamarin.Forms, e pipelines de CI/CD para publicação automatizada nas lojas.</p>
-            <ul class="tags"><li>.net</li><li>spring boot</li><li>flutter</li><li>ci/cd</li></ul>
+        <li class="job">
+          <span class="when">2021 – 2022</span>
+          <div>
+            <h3><b data-i18n="x5.role">Líder Técnico</b><span>&nbsp;| LogAp I.T. Solutions</span></h3>
+            <p data-i18n="x5.d">APIs em .NET e Spring Boot, apps em Flutter, React Native e Xamarin.Forms, e publicação automatizada nas lojas.</p>
           </div>
         </li>
-        <li>
-          <div class="when">2019 – 2021</div>
-          <div class="main">
-            <div class="who"><span class="role" data-i18n="x6.role">Desenvolvedor Full Stack</span><span class="org">LogAp I.T. Solutions</span></div>
-            <p data-i18n="x6.d">Desenvolvimento de ponta a ponta de aplicações web e mobile.</p>
-            <ul class="tags"><li>angular</li><li>kotlin</li><li>spring boot</li><li>django</li></ul>
+        <li class="job">
+          <span class="when">2019 – 2021</span>
+          <div>
+            <h3><b data-i18n="x6.role">Desenvolvedor Full Stack</b><span>&nbsp;| LogAp I.T. Solutions</span></h3>
+            <p data-i18n="x6.d">Aplicações web e mobile de ponta a ponta.</p>
           </div>
         </li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <!-- Expertise -->
-  <section class="block" id="atuacao" style="padding-top:0">
-    <div class="wrap">
-      <div class="head center reveal">
-        <h2 class="serif" data-i18n="exp.title">Áreas de atuação</h2>
-        <p class="lede" data-i18n="exp.lede">Onde concentro minha especialidade técnica e de liderança.</p>
-      </div>
-      <div class="grid-6 reveal">
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></span>
-          <h3 data-i18n="c1.t">Arquitetura de pagamentos</h3>
-          <p data-i18n="c1.d">Pix, Pix Automático e processamento B2B, integrados aos sistemas core e faturadores da Claro.</p>
-        </div>
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>
-          <h3 data-i18n="c6.t">Produto e inovação</h3>
-          <p data-i18n="c6.d">Colaboração próxima com Produto, stakeholders e negócio. Origem em mobile e design com Flutter.</p>
-        </div>
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg></span>
-          <h3 data-i18n="c2.t">Cloud-native na AWS</h3>
-          <p data-i18n="c2.d">Microsserviços e serverless com alta disponibilidade e baixa latência para serviços críticos.</p>
-          <span class="stack">Lambda · ECS · API Gateway · EventBridge · SQS · DynamoDB</span>
-        </div>
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h3M13.6 10.8 17.3 6.3M13.6 13.2l3.7 4.5"/></svg></span>
-          <h3 data-i18n="c3.t">Sistemas distribuídos</h3>
-          <p data-i18n="c3.d">Arquitetura orientada a eventos, resiliência, observabilidade e infraestrutura como código.</p>
-        </div>
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 15.3c1.8.6 3 2 3 4.7"/></svg></span>
-          <h3 data-i18n="c5.t">Liderança técnica</h3>
-          <p data-i18n="c5.d">Times construídos sobre ownership e excelência técnica, com mentoria, design reviews e padrões claros.</p>
-        </div>
-        <div class="cell spot">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h3 data-i18n="c4.t">Ambientes regulados</h3>
-          <p data-i18n="c4.d">Soluções aderentes ao BACEN, adequações regulatórias do Pix e governança técnica.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section aria-labelledby="h-edu">
+      <div class="head"><h2 id="h-edu" data-i18n="edu.title">Formação</h2></div>
+      <ul class="card jobs">
+        <li class="job"><span class="when">2018 – 2022</span><h3><b data-i18n="e1.t">Bacharelado em Tecnologia da Informação</b> <span>UFRN</span></h3></li>
+        <li class="job"><span class="when">2014 – 2017</span><h3><b data-i18n="e2.t">Técnico em Informática</b> <span>IFRN</span></h3></li>
+      </ul>
+    </section>
 
-  <!-- Recommendations -->
-  <section class="block" id="recomendacoes" style="padding-top:0">
-    <div class="wrap">
-      <div class="head center reveal">
-        <h2 class="serif" data-i18n="rec.title">Recomendações</h2>
-      </div>
-      <div class="quotes">
-        <figure class="quote spot reveal">
-          <blockquote data-i18n="q1">Como líder, destaca-se por ser um excelente ouvinte, demonstrando empatia pelas dificuldades do time e facilitando a comunicação entre diferentes áreas. Aliado a isso, possui uma visão arquitetural de software sólida e uma busca constante por inovação a cada entrega.</blockquote>
-          <figcaption><span class="av" aria-hidden="true">MR</span><div><b>Mateus Rios</b><span data-i18n="rec.via">via LinkedIn</span></div></figcaption>
-        </figure>
-        <figure class="quote spot reveal">
-          <blockquote data-i18n="q2">O Felipe é pró-ativo na resolução de problemas, gosta de inovar e não se atém ao que é pedido, sempre vai além, buscando fazer o melhor. É autodidata e responsável.</blockquote>
-          <figcaption><span class="av" aria-hidden="true">MC</span><div><b>Matheus Carvalho</b><span data-i18n="rec.via">via LinkedIn</span></div></figcaption>
-        </figure>
-      </div>
-      <p class="quote-note" hidden></p>
-    </div>
-  </section>
+    <section aria-labelledby="h-art">
+      <div class="head"><h2 id="h-art" data-i18n="art.title">Artigos</h2><span data-i18n="art.note">(Sem AI)</span></div>
+      <ul class="card jobs">
+        <li class="job"><span class="when" data-i18n="a1.when">mar 2022</span><h3><a href="artigos/flutter-flavors.html" data-i18n="a1.t">Flutter Flavors (Android e iOS) do jeito simples</a></h3></li>
+      </ul>
+    </section>
 
-  <!-- Articles -->
-  <section class="block" id="artigos" style="padding-top:0">
-    <div class="wrap reveal">
-      <div class="head center">
-        <h2 class="serif" data-i18n="os.title">Artigos</h2>
-      </div>
-      <div class="rows">
-        <a class="row" href="https://medium.com/@felipekjr/variantes-de-build-com-flutter-android-e-ios-a5552bb429ae" target="_blank" rel="noopener">
-          <span class="kind">Medium · PT-BR</span>
-          <div><div class="t">Flutter Flavors (Android e iOS) do jeito simples</div><div class="d" data-i18n="os.a1">Variantes de build e múltiplos pontos de entrada no Flutter.</div></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-      </div>
-      <a class="more" href="https://medium.com/@felipekjr" target="_blank" rel="noopener"><span data-i18n="os.more">Todos os artigos no Medium</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </section>
+    <footer class="end">© <span id="year">2026</span> Felipe Rodrigues, <span data-i18n="place">Natal, Brasil</span></footer>
+  </main>
+  <div class="cube" id="cube" aria-hidden="true"></div>
+</div>
 
-  <!-- Contact -->
-  <section class="block talk" id="contato" style="padding-top:0">
-    <div class="wrap talk-inner">
-      <h2 class="serif" data-i18n="cta.title">Vamos conversar.</h2>
-      <p class="lede" data-i18n="cta.lede">Aberto a conversas sobre produto, engenharia e liderança técnica.</p>
-      <div class="email">
-        <span id="email-text">felipekjr@gmail.com</span>
-        <button class="btn btn-primary btn-sm" id="copy-email" type="button" data-i18n="cta.copy">Copiar e-mail</button>
-      </div>
-      <span class="sr-status" id="status" role="status" aria-live="polite"></span>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year">2026</span> Felipe Rodrigues</span>
-    <span class="clock" id="clock">Natal, BR</span>
-    <nav aria-label="Social">
-      <a href="https://github.com/felipekjr" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://medium.com/@felipekjr" target="_blank" rel="noopener">Medium</a>
-    </nav>
-  </div>
-</footer>
-
-<script>
-
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  const EN = {
-    "about.q": "“Systems are built by people. My job is to give clear technical direction and build teams that deliver with autonomy, on products used by millions.”",
-    "role": "Tech Lead · Claro S.A. · Natal, BR",
-    "exp.title": "Areas of expertise",
-    "exp.lede": "Where my technical and leadership expertise is concentrated.",
-    "c1.t": "Payments architecture", "c1.d": "Pix, Pix Automático and B2B processing, integrated with Claro's core and billing systems.",
-    "c2.t": "Cloud-native on AWS", "c2.d": "Microservices and serverless with high availability and low latency for critical services.",
-    "c3.t": "Distributed systems", "c3.d": "Event-driven architecture, resilience, observability and infrastructure as code.",
-    "c4.t": "Regulated environments", "c4.d": "Solutions compliant with Brazil's Central Bank (BACEN), Pix regulatory changes and technical governance.",
-    "c5.t": "Technical leadership", "c5.d": "Teams built on ownership and engineering excellence, with mentoring, design reviews and clear standards.",
-    "c6.t": "Product and innovation", "c6.d": "Close collaboration with Product, stakeholders and business leadership. Roots in mobile and design with Flutter.",
-    "xp.now": "Now", "tag.lead": "leadership",
-    "e1.t": "B.Sc. in Information Technology", "e2.t": "Technical degree in Computing",
-    "side.edu": "Education", "side.find": "Where to find me", "find.mail": "Email",
-    "x1.role": "Tech Lead", "x1.d": "Technical leadership on payment platforms across the Claro group, aligning architecture decisions, engineering culture and business strategy.",
-    "x2.role": "Software Architect & Tech Lead", "x2.d": "Architecture and technical leadership for a financial platform handling 11M+ Pix transactions a month across B2C and B2B payment ecosystems.",
-    "x2.pts": "<li>Led the end-to-end delivery of <a class=\"ini\" href=\"iniciativas/pix-automatico.html\">Pix Automático</a>, from architecture design to production rollout.</li><li>Defined resilient cloud-native architectures for critical payment services in a regulated (BACEN) environment.</li><li>Designed a <a class=\"ini\" href=\"iniciativas/multi-tenant.html\">multi-tenant, self-service AWS provisioning platform</a> for B2B clients.</li><li>Worked with Claro S.A. business areas to integrate payments with core and billing systems.</li>",
-    "x3.role": "Technical Specialist III",
-    "x3.pts": "<li>Evolved the digital bank architecture with secure integration to cards, Pix, top-ups and statements.</li><li>Technical lead for 10 senior engineers: architecture standards, design reviews and quality.</li><li>Integrated the <a class=\"ini\" href=\"iniciativas/carteira-cartoes.html\">credit card wallet</a> into the digital bank.</li>",
-    "x4.role": "Technical Specialist",
-    "x4.pts": "<li>Designed the new <a class=\"ini\" href=\"iniciativas/multi-package.html\">multi-package architecture</a> for the Claro Pay app.</li><li>Built and launched <a class=\"ini\" href=\"iniciativas/conta-turbinada.html\">Conta Turbinada</a>.</li><li>Mentored 5+ developers in TDD and Clean Architecture.</li>",
-    "x5.role": "Tech Lead", "x5.d": "REST APIs with .NET 5 and Spring Boot, apps in Flutter, React Native and Xamarin.Forms, and CI/CD pipelines for automated store releases.",
-    "x6.role": "Full Stack Developer", "x6.d": "End-to-end development of web and mobile applications.",
-    "rec.title": "Recommendations",
-    "q1": "As a leader, he stands out as an excellent listener, showing empathy for the team's difficulties and easing communication across areas. On top of that, he has a solid architectural vision and a constant drive for innovation in every delivery.",
-    "q2": "Felipe is proactive in solving problems, likes to innovate and doesn't limit himself to what is asked. He always goes further, aiming to do his best. He is self-taught and responsible.",
-    "rec.via": "via LinkedIn",
-    "os.title": "Articles",
-    "os.a1": "Build variants and multiple entry points in Flutter (in Portuguese).",
-    "os.more": "All articles on Medium",
-    "cta.title": "Let's talk.",
-    "cta.lede": "Open to conversations about product, engineering and technical leadership.",
-    "cta.copy": "Copy email", "cta.copied": "Copied!"
-  };
-
-  const nodes = $$("[data-i18n]");
-  const PT = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.innerHTML]));
-  PT["cta.copied"] = "Copiado!";
-  let lang = "pt";
-  const T = (k) => (lang === "en" ? EN : PT)[k];
-
-  // Local time in Natal
-  const clock = $("#clock");
-  const tick = () => {
-    try {
-      const t = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "pt-BR", { timeZone: "America/Fortaleza", hour: "2-digit", minute: "2-digit" }).format(new Date());
-      clock.textContent = "Natal, BR · " + t + (lang === "en" ? " local time" : " horário local");
-    } catch (e) {}
-  };
-  setInterval(tick, 30000);
-  $("#year").textContent = new Date().getFullYear();
-
-  const setLang = (l) => {
-    lang = l;
-    const dict = l === "en" ? EN : PT;
-    nodes.forEach(n => { const v = dict[n.dataset.i18n]; if (v != null) n.innerHTML = v; });
-    document.documentElement.lang = l === "en" ? "en" : "pt-BR";
-    $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-    try { localStorage.setItem("lang", l); } catch (e) {}
-    tick();
-  };
-  let saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  const initial = saved === "en" || saved === "pt" ? saved : ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
-  $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-
-  /* ================= Timeline progress ================= */
-  const tl = $("#timeline");
-  const items = $$("#timeline > li");
-  let tlQueued = false;
-  const tlUpdate = () => {
-    tlQueued = false;
-    const r = tl.getBoundingClientRect();
-    const mark = window.innerHeight * .55;
-    tl.style.setProperty("--fill", Math.max(0, Math.min(1, (mark - r.top) / r.height)).toFixed(4));
-    items.forEach(li => li.classList.toggle("on", li.getBoundingClientRect().top + 36 < mark));
-  };
-  window.addEventListener("scroll", () => { if (!tlQueued) { tlQueued = true; requestAnimationFrame(tlUpdate); } }, { passive: true });
-  tlUpdate();
-
-  /* ================= Clipboard ================= */
-  const status = $("#status");
-  const selectText = (el) => { const r = document.createRange(); r.selectNodeContents(el); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); };
-  const copy = (text, el) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(() => { status.textContent = T("cta.copied"); return true; }).catch(() => { selectText(el); return false; });
-    }
-    selectText(el); return Promise.resolve(false);
-  };
-  const sideBtn = $("#copy-email-side");
-  sideBtn.addEventListener("click", () => {
-    copy("felipekjr@gmail.com", $("#email-text")).then(ok => {
-      if (!ok) return;
-      sideBtn.classList.add("done");
-      setTimeout(() => sideBtn.classList.remove("done"), 1600);
-    });
-  });
-  const emailBtn = $("#copy-email");
-  emailBtn.addEventListener("click", () => {
-    const el = $("#email-text");
-    copy(el.textContent.trim(), el).then(ok => {
-      if (!ok) return;
-      emailBtn.textContent = T("cta.copied");
-      setTimeout(() => { emailBtn.textContent = T("cta.copy"); }, 1800);
-    });
-  });
-  /* ================= Spotlight ================= */
-  $$(".spot").forEach(el => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  // Inside an embed (the preview) the outer page keeps its scroll position across navigations; ask to be shown from the top or from the hash target
-  const jump = () => {
-    const el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el || window.top !== window.self) (el || document.documentElement).scrollIntoView({ block: "start" });
-  };
-  window.addEventListener("load", jump);
-
-  // Ambient glow follows the pointer, softly
-  const glow = $(".ambient-glow");
-  let gq = false, gx = 0, gy = 0;
-  window.addEventListener("pointermove", (e) => {
-    gx = e.clientX; gy = e.clientY;
-    if (!gq) { gq = true; requestAnimationFrame(() => { gq = false; glow.style.setProperty("--gx", gx + "px"); glow.style.setProperty("--gy", gy + "px"); }); }
-  }, { passive: true });
-
-  // Content rises into view as it scrolls in (once), with a small stagger between siblings
-  const fx = document.querySelectorAll(".masthead .who, .masthead .lang, .bio, .tl > li, .head, .edu-grid > li, .find > li, .cell, .quote, .row, .more, .talk-inner");
-  const motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (motionOK && "IntersectionObserver" in window) {
-    fx.forEach(el => { el.classList.add("fx"); const i = [...el.parentElement.children].indexOf(el); el.style.transitionDelay = Math.min(i, 8) * 60 + "ms"; });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-    fx.forEach(el => io.observe(el));
-  }
-
-  setLang(initial);
-})();
-
+<!-- Copy of apps.json, used when the file can't be fetched (index.html opened from disk). apps.json always wins. -->
+<script type="application/json" id="apps-data">
+{"apps":[{"id":"mindforest","name":"MindForest","year":2025,"icon":"assets/apps/mindforest.png","tagline":{"pt":"Saúde mental que se mede e se cultiva, em empresas e escolas","en":"Mental health you can measure and grow, at work and at school"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://mindforest.com.br"},{"type":"appstore","icon":"assets/icons/appstore.svg","url":"https://apps.apple.com/br/app/mindforest/id6468977439"},{"type":"googleplay","icon":"assets/icons/googleplay.svg","url":"https://play.google.com/store/apps/details?id=br.com.mindforest"}]},{"id":"oppi","name":"Oppi Edu","year":2026,"icon":"assets/apps/oppi.png","tagline":{"pt":"Gestão escolar moderna e descomplicada","en":"Modern, hassle-free school management"},"links":[]},{"id":"cuppi-cafe","name":"Cuppi Café","year":2026,"icon":"assets/apps/cuppi-cafe.png","tagline":{"pt":"Festivais de cafeterias no celular: mapa, votação e selos","en":"Café festivals on your phone: a map, voting and stamps"},"links":[{"type":"site","icon":"assets/icons/site.svg","url":"https://cuppicafe.app.br"}]}]}
 </script>
+<script src="assets/home.js?v=65"></script>
+<script src="assets/cube.js?v=65"></script>
 </body>
 </html>

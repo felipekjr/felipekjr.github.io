@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Como gerar as versões de dev, homologação e produção de um app a partir da mesma base de código, sem aquele montão de scripts.">
+<meta property="og:title" content="Flutter Flavors (Android e iOS) do jeito simples · Felipe Rodrigues">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Flutter Flavors (Android e iOS) do jeito simples · Felipe Rodrigues</title>
+<script src="../assets/theme.js?v=65"></script>
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=65">
+</head>
+<body class="detail">
+<header class="top">
+  <div class="wrap">
+    <div class="top-left">
+      <a class="btn btn-ghost btn-sm" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Voltar</span></a>
+      <a class="who" href="../index.html"><img class="avatar" src="data:image/jpeg;base64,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" alt="" width="96" height="96"><span class="name">Felipe Rodrigues</span></a>
+    </div>
+    <div class="top-right">
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="case beam detail-card">
+    <div class="card-vis">
+      <svg class="vis" viewBox="0 0 320 150" aria-hidden="true">
+      <path class="ln" d="M57 46v24M263 46v24M57 70h206M160 70v36"/>
+      <path class="al flow" d="M160 106V46"/>
+      <rect class="b" x="14" y="12" width="86" height="34" rx="7"/><text x="57" y="29">app.dev</text>
+      <rect class="b" x="117" y="12" width="86" height="34" rx="7"/><text x="160" y="29">app.hmlg</text>
+      <rect class="b" x="220" y="12" width="86" height="34" rx="7"/><text x="263" y="29">app</text>
+      <rect class="a" x="105" y="106" width="110" height="32" rx="7"/><text class="ta" x="160" y="122">flutter</text>
+      </svg>
+    </div>
+    <div class="case-copy">
+      <span class="eyebrow">Flutter · Android · iOS · 2022</span>
+      <h1 class="serif" data-i18n="title">Flutter Flavors <em>(Android e iOS)</em> do jeito simples.</h1>
+      <p class="lede" data-i18n="summary">Como gerar as versões de dev, homologação e produção de um app a partir da mesma base de código, sem aquele montão de scripts.</p>
+    </div>
+  </article>
+
+  <section class="story">
+    <p data-i18n="a1">Durante o processo de lançamento de um aplicativo, geralmente sentimos a necessidade de utilizá-lo em diferentes ambientes (dev, homologação e produção) ou até mesmo de gerar múltiplas versões customizadas do app. Já pensou em fazer isso utilizando a mesma base de código e sem aquele montão de scripts?</p>
+    <p data-i18n="a2">Hoje veremos a abordagem dos <b>Product Flavors</b> no Android e <b>Schemes</b> no iOS, que nos permitem gerar variações do nosso produto a partir da mesma base de código.</p>
+    <h2 data-i18n="a3">Flavors no Android</h2>
+    <p data-i18n="a4">No arquivo <code>build.gradle</code>, responsável por configurações gerais de build do aplicativo no Android, adicione o bloco <code>productFlavors</code> dentro do bloco <code>android</code>:</p>
+    <figure class="code"><figcaption>build.gradle</figcaption><pre tabindex="0"><code>productFlavors {
+  dev {
+    applicationIdSuffix ".dev"
+    versionNameSuffix "-dev"
+  }
+  hmlg {
+    applicationIdSuffix ".hmlg"
+    versionNameSuffix "-hmlg"
+  }
+  prod {
+  }
+}</code></pre></figure>
+    <ul>
+      <li data-i18n="a5"><b>applicationIdSuffix</b>: sufixo incluído na nomeação do pacote</li>
+      <li data-i18n="a6"><b>versionNameSuffix</b>: sufixo incluído na nomeação do artefato (APKs, por exemplo)</li>
+    </ul>
+    <p data-i18n="a7"><b>PS:</b> a partir do plugin do Android 3.0.0, se faz necessário adicionar o campo <a href="https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/ProductFlavor?hl=pt-br#dimension" target="_blank" rel="noopener">flavorDimensions</a> dentro do bloco <code>android</code>.</p>
+    <p data-i18n="a8">Pronto, está feita a configuração para o Android.</p>
+    <h2 data-i18n="a9">Schemes no iOS</h2>
+    <p data-i18n="a10">Para configurar as variantes do nosso aplicativo para iOS utilizaremos o Xcode, com os seguintes passos:</p>
+    <p data-i18n="a11">1. Na aba <b>Projects &gt; Info</b>, crie uma configuração de build para cada variante.</p>
+    <figure><img src="../assets/artigos/flutter-flavors/xcode-configurations.png" alt="" width="1024" height="631" loading="lazy"><figcaption data-i18n="a12">Build configurations</figcaption></figure>
+    <p data-i18n="a13">2. Crie um <b>scheme para cada variante</b>. Nas configurações do scheme, escolha a configuração de build correta.</p>
+    <figure><img src="../assets/artigos/flutter-flavors/xcode-schemes.png" alt="" width="808" height="490" loading="lazy"><figcaption data-i18n="a14">Adicionando schemes</figcaption></figure>
+    <figure><img src="../assets/artigos/flutter-flavors/xcode-scheme-build.png" alt="" width="924" height="118" loading="lazy"><figcaption data-i18n="a15">Escolhendo o Build Configuration para cada scheme</figcaption></figure>
+    <p data-i18n="a16">3. Na aba <b>Targets &gt; Build Settings</b>, pesquise por “packaging” e altere o nome do pacote para cada configuração de build.</p>
+    <figure><img src="../assets/artigos/flutter-flavors/xcode-bundle-id.png" alt="" width="1024" height="296" loading="lazy"><figcaption data-i18n="a17">Alterando o id do pacote para cada flavor</figcaption></figure>
+    <p data-i18n="a18">Para iOS também já foi! Agora vamos configurar nossas variantes no Flutter.</p>
+    <h2 data-i18n="a19">Múltiplas entradas no Flutter</h2>
+    <p data-i18n="a20">Para identificar a variante do nosso app dentro do Flutter, podemos criar múltiplos arquivos de entrada (entry points), que possuem o método <code>main</code> a ser executado pelo SDK. Dependendo do ambiente de execução, escolhemos qual entrada queremos rodar ou compilar. Então, vamos lá! Começamos criando duas classes:</p>
+    <ul>
+      <li data-i18n="a21"><b>EnvironmentSettings</b>: define os atributos do nosso environment</li>
+      <li data-i18n="a22"><b>Environment</b>: classe que provê o nosso settings para todos os widgets filhos na árvore</li>
+    </ul>
+    <figure class="code"><figcaption>environment.dart</figcaption><pre tabindex="0"><code>import 'package:flutter/material.dart';
+
+class EnvironmentSettings {
+  final String apiBaseUrl;
+  final Ambiente ambiente;
+
+  EnvironmentSettings({
+    required this.apiBaseUrl,
+    required this.ambiente,
+  });
+
+  static EnvironmentSettings fromJSON(Map&lt;String, dynamic&gt; json) {
+    return EnvironmentSettings(
+      apiBaseUrl: json['apiBaseUrl'],
+      ambiente: json['ambiente'],
+    );
+  }
+}
+
+class Environment extends InheritedWidget {
+  final EnvironmentSettings settings;
+
+  const Environment({
+    required this.settings,
+    required Widget child
+  }) : super(child: child);
+
+  static Environment of(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType()!;
+  }
+
+  @override
+  bool updateShouldNotify(InheritedWidget oldWidget) =&gt; false;
+}
+
+enum Ambiente { dev, homologacao, producao }
+
+const Map&lt;Ambiente, String&gt; AmbienteLabels = {
+  Ambiente.dev: 'DEV',
+  Ambiente.homologacao: 'HOMOLOG',
+  Ambiente.producao: 'PROD'
+};</code></pre></figure>
+    <p data-i18n="a23">Dessa forma, nossas variáveis para cada ambiente ficam mais estruturadas e claras. Agora, vamos criar nossos arquivos de entrada:</p>
+    <figure class="code"><figcaption>main_dev.dart</figcaption><pre tabindex="0"><code>import 'app.dart';
+import 'environment.dart';
+
+Future&lt;void&gt; main() async {
+  init(EnvironmentSettings(
+    apiBaseUrl: "https://api-dev.com.br",
+    ambiente: Ambiente.dev,
+  ));
+}</code></pre></figure>
+    <p data-i18n="a24">Os arquivos de entrada executam o método <code>init</code>, que fica no <code>app.dart</code>, o widget base padrão de todo projeto Flutter.</p>
+    <figure class="code"><figcaption>app.dart</figcaption><pre tabindex="0"><code>import 'package:flutter/material.dart';
+import 'package:flutter_flavors/environment.dart';
+
+import 'pages/home-page.dart';
+
+void init(EnvironmentSettings settings) async {
+  runApp(
+    Environment(
+      settings: settings,
+      child: MyApp()
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const HomePage(title: 'Flutter Demo Home Page'),
+    );
+  }
+}</code></pre></figure>
+    <p data-i18n="a25">Percebam que envolvemos o app com o nosso <code>Environment</code>, que estende o <code>InheritedWidget</code>. Dessa forma, a nossa configuração de variante é propagada por toda a árvore de widgets.</p>
+    <h2 data-i18n="a26">Juntando as partes</h2>
+    <p data-i18n="a27">Agora, é só gerar as variantes: 3 aplicativos diferentes a partir da mesma base de código. Podemos gerar uma APK para cada variante, por exemplo:</p>
+    <figure class="code"><figcaption>terminal</figcaption><pre tabindex="0"><code>flutter build apk -t lib/main_dev.dart --flavor dev
+flutter build apk -t lib/main_hmlg.dart --flavor hmlg
+flutter build apk -t lib/main.dart</code></pre></figure>
+    <figure><img src="../assets/artigos/flutter-flavors/apps-android.png" alt="" width="462" height="192" loading="lazy"><figcaption data-i18n="a28">3 variantes do mesmo projeto</figcaption></figure>
+    <h2 data-i18n="a29">Feedback visual</h2>
+    <p data-i18n="a30">Acabamos de aprender como compilar as versões específicas e gerar artefatos com nomes e pacotes específicos para cada ambiente. Agora, chegou a hora de fornecer um feedback visual para o usuário <b>reconhecer qual variante está utilizando</b>. Afinal, não queremos ninguém confundindo o app de dev com o de prod!</p>
+    <p data-i18n="a31">Primeiro, vamos diferenciar o ícone da nossa variante com a biblioteca <a href="https://pub.dev/packages/flutter_launcher_icons" target="_blank" rel="noopener">flutter_launcher_icons</a>. Criamos um arquivo de configuração para cada variante:</p>
+    <figure class="code"><figcaption data-i18n="a32">arquivos</figcaption><pre tabindex="0"><code>flutter_launcher_icons-dev.yaml
+flutter_launcher_icons-hmlg.yaml
+flutter_launcher_icons-prod.yaml</code></pre></figure>
+    <p data-i18n="a33">Executamos o comando abaixo e os ícones são gerados:</p>
+    <figure class="code"><figcaption>terminal</figcaption><pre tabindex="0"><code>flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons*</code></pre></figure>
+    <p data-i18n="a34"><b>PS:</b> no iOS precisamos de um passo a mais, que é escolher o ícone para cada build pelo Xcode, na aba <b>Targets</b>:</p>
+    <figure><img src="../assets/artigos/flutter-flavors/xcode-icons.png" alt="" width="501" height="146" loading="lazy"><figcaption data-i18n="a35">Escolhendo o asset correto para cada configuração de build</figcaption></figure>
+    <figure><img src="../assets/artigos/flutter-flavors/apps-ios.png" alt="" width="478" height="194" loading="lazy"><figcaption data-i18n="a36">Que lindo!</figcaption></figure>
+    <p data-i18n="a37">Para identificar a variante <b>dentro do app</b>, envolvemos nosso widget principal com uma <code>Stack</code> e colocamos o widget <code>Banner</code>, já provido pelo Flutter:</p>
+    <figure class="code"><figcaption>app.dart</figcaption><pre tabindex="0"><code>void init(EnvironmentSettings settings) async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  runApp(
+    Environment(
+      settings: settings,
+      child: Stack(
+        textDirection: TextDirection.ltr,
+        children: [
+          const MyApp(),
+          if (settings.ambiente != Ambiente.producao)
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Banner(
+                  message: AmbienteLabels[settings.ambiente]!,
+                  location: BannerLocation.bottomStart,
+                )
+            ),
+          )
+        ],
+      ),
+    ),
+  );
+}</code></pre></figure>
+    <p data-i18n="a38">Por fim, é só executar a variante desejada novamente:</p>
+    <figure><img src="../assets/artigos/flutter-flavors/banner.png" alt="" width="1024" height="533" loading="lazy"><figcaption data-i18n="a39">Banner exibido nas variantes de homologação e dev</figcaption></figure>
+    <p data-i18n="a40">Prontinho, agora seu usuário está bem situado em qual variante (flavor) ele está usando.</p>
+    <h2 data-i18n="a41">Links importantes</h2>
+    <ul>
+      <li data-i18n="a42"><a href="https://github.com/felipekjr/flutter_flavors" target="_blank" rel="noopener">Repositório do projeto</a></li>
+    </ul>
+    <p data-i18n="a44">Obrigado!</p>
+  </section>
+
+  <nav class="others" aria-labelledby="next">
+    <span class="eyebrow" id="next" data-i18n="others.h">Leia também</span>
+    <ul>
+      <li data-i18n="next"><a href="https://medium.com/flutterbrasil/flutter-ready-to-go-pt-br-16d1e5255fcf" target="_blank" rel="noopener"><span>Flutter Ready to Go (flavors, conectividade e mais)</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span class="year">2026</span> Felipe Rodrigues</span>
+    <nav aria-label="Social">
+      <a href="https://github.com/felipekjr" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  window.EN = {
+    "back": "Back",
+    "title": "Flutter Flavors <em>(Android and iOS)</em> the simple way.",
+    "summary": "How to generate the dev, staging and production versions of an app from the same codebase, without a pile of scripts.",
+    "a1": "When launching an app, we usually need to run it in different environments (dev, staging and production) or even generate several customized versions of it. Have you ever thought of doing that from the same codebase, without a pile of scripts?",
+    "a2": "Today we will look at <b>Product Flavors</b> on Android and <b>Schemes</b> on iOS, which let us generate variations of our product from the same codebase.",
+    "a3": "Flavors on Android",
+    "a4": "In <code>build.gradle</code>, the file with the general build settings of the Android app, add the <code>productFlavors</code> block inside the <code>android</code> block:",
+    "a5": "<b>applicationIdSuffix</b>: suffix added to the package name",
+    "a6": "<b>versionNameSuffix</b>: suffix added to the artifact name (APKs, for example)",
+    "a7": "<b>PS:</b> from version 3.0.0 of the Android plugin on, you need to add the <a href=\"https://developer.android.com/reference/tools/gradle-api/7.1/com/android/build/api/dsl/ProductFlavor?hl=pt-br#dimension\" target=\"_blank\" rel=\"noopener\">flavorDimensions</a> field inside the <code>android</code> block.",
+    "a8": "That is it, Android is configured.",
+    "a9": "Schemes on iOS",
+    "a10": "To configure the variants of our iOS app we will use Xcode, with the following steps:",
+    "a11": "1. In the <b>Projects &gt; Info</b> tab, create a build configuration for each variant.",
+    "a12": "Build configurations",
+    "a13": "2. Create a <b>scheme for each variant</b>. In the scheme settings, choose the right build configuration.",
+    "a14": "Adding schemes",
+    "a15": "Choosing the Build Configuration for each scheme",
+    "a16": "3. In the <b>Targets &gt; Build Settings</b> tab, search for “packaging” and change the package name for each build configuration.",
+    "a17": "Changing the package id for each flavor",
+    "a18": "iOS is done too! Now let us configure our variants in Flutter.",
+    "a19": "Multiple entry points in Flutter",
+    "a20": "To identify the variant of our app inside Flutter, we can create several entry points, files with the <code>main</code> method that the SDK runs. Depending on the environment, we choose which entry point to run or build. So, let us go! We start by creating two classes:",
+    "a21": "<b>EnvironmentSettings</b>: defines the attributes of our environment",
+    "a22": "<b>Environment</b>: class that provides our settings to every child widget in the tree",
+    "a23": "This way, the variables of each environment are more structured and clear. Now, let us create our entry points:",
+    "a24": "The entry points call the <code>init</code> method in <code>app.dart</code>, the default base widget of every Flutter project.",
+    "a25": "Notice that we wrap the app with our <code>Environment</code>, which extends <code>InheritedWidget</code>. This way, our variant configuration reaches the whole widget tree.",
+    "a26": "Putting it all together",
+    "a27": "Now we just generate the variants: 3 different apps from the same codebase. We can generate one APK for each variant, for example:",
+    "a28": "3 variants of the same project",
+    "a29": "Visual feedback",
+    "a30": "We have just learned how to build each version and generate artifacts with their own names and packages for each environment. Now it is time to give users visual feedback so they can <b>tell which variant they are using</b>. After all, we do not want anyone mistaking the dev app for the prod one!",
+    "a31": "First, let us give each variant its own icon with the <a href=\"https://pub.dev/packages/flutter_launcher_icons\" target=\"_blank\" rel=\"noopener\">flutter_launcher_icons</a> library. We create a configuration file for each variant:",
+    "a32": "files",
+    "a33": "We run the command below and the icons are generated:",
+    "a34": "<b>PS:</b> on iOS we need one more step, choosing the icon for each build in Xcode, in the <b>Targets</b> tab:",
+    "a35": "Choosing the right asset for each build configuration",
+    "a36": "How beautiful!",
+    "a37": "To identify the variant <b>inside the app</b>, we wrap our main widget with a <code>Stack</code> and add the <code>Banner</code> widget, which Flutter already provides:",
+    "a38": "Finally, just run the variant you want again:",
+    "a39": "Banner shown in the staging and dev variants",
+    "a40": "All done, now your users know exactly which variant (flavor) they are using.",
+    "a41": "Useful links",
+    "a42": "<a href=\"https://github.com/felipekjr/flutter_flavors\" target=\"_blank\" rel=\"noopener\">Project repository</a>",
+    "a44": "Thank you!",
+    "others.h": "Read next",
+    "next": "<a href=\"https://medium.com/flutter-community/flutter-ready-to-go-e59873f9d7de\" target=\"_blank\" rel=\"noopener\"><span>Flutter Ready to Go (flavors, connectivity and more)</span> <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a>",
+  };
+</script>
+<script src="../assets/detail.js?v=65"></script>
+</body>
+</html>

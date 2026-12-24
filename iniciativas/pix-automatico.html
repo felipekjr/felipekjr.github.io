@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Liderei a implementação de ponta a ponta do Pix Automático, no app do Claro Pay e para a Claro: do desenho da arquitetura ao roadmap e ao rollout em produção, em ambiente regulado pelo BACEN.">
-<meta property="og:title" content="Pix Automático, da ideia à produção. · Felipe Rodrigues">
+<meta property="og:title" content="Pix Automático, do discovery ao primeiro deploy. · Felipe Rodrigues">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%234fd1c1' stroke-width='3'/%3E%3C/svg%3E">
-<title>Pix Automático, da ideia à produção. · Felipe Rodrigues</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=14">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Pix Automático, do discovery ao primeiro deploy. · Felipe Rodrigues</title>
+<script src="../assets/theme.js?v=65"></script>
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=65">
 </head>
 <body class="detail">
-<div class="ambient" aria-hidden="true"><i class="ambient-glow"></i><i class="ambient-beam"></i></div>
-
-<header class="wrap top">
-  <a class="who" href="../index.html"><img class="avatar" src="data:image/jpeg;base64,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" alt="" width="96" height="96"><span class="name">Felipe Rodrigues</span></a>
-  <div class="top-right">
-    <a class="btn btn-ghost btn-sm" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Trajetória</span></a>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="pt" aria-pressed="true">PT<span class="flag" aria-hidden="true">🇧🇷</span></button>
-      <button type="button" data-lang="en" aria-pressed="false">EN<span class="flag" aria-hidden="true">🇺🇸</span></button>
+<header class="top">
+  <div class="wrap">
+    <div class="top-left">
+      <a class="btn btn-ghost btn-sm" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Voltar</span></a>
+      <a class="who" href="../index.html"><img class="avatar" src="data:image/jpeg;base64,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" alt="" width="96" height="96"><span class="name">Felipe Rodrigues</span></a>
+    </div>
+    <div class="top-right">
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Tema escuro / Dark theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500Z"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -40,12 +44,12 @@
       <circle class="b" cx="180" cy="96" r="14"/><path class="al" d="M173 96l5 5 9-9"/>
       <circle class="a" cx="240" cy="96" r="14"/><circle class="fa" cx="240" cy="96" r="4"/>
       <text x="60" y="124">01</text><text x="120" y="124">02</text><text x="180" y="124">03</text><text class="ta" x="240" y="124">04</text>
-      <rect class="b" x="108" y="18" width="104" height="22" rx="7"/><text x="160" y="29">recorrente · auto</text>
+      <rect class="b" x="108" y="18" width="104" height="22" rx="7"/><text x="160" y="29" data-i18n="v.0">recorrente · auto</text>
     </svg>
     </div>
     <div class="case-copy">
       <span class="eyebrow">Claro Pay · Claro S.A. · 2024 – 2026</span>
-      <h1 class="serif" data-i18n="title">Pix Automático, <em>da ideia à produção.</em></h1>
+      <h1 class="serif" data-i18n="title">Pix Automático, <em>do discovery ao primeiro deploy.</em></h1>
       <p class="lede" data-i18n="summary">Liderei a implementação de ponta a ponta do Pix Automático, no app do Claro Pay e para a Claro: do desenho da arquitetura ao roadmap e ao rollout em produção, em ambiente regulado pelo BACEN.</p>
         <ol class="track">
           <li style="--d:.3s"><b data-i18n="s2.t">Arquitetura</b><span data-i18n="s2.d">Desenho da solução e integrações core</span></li>
@@ -55,10 +59,57 @@
     </div>
   </article>
 
-  <!-- Relato pessoal: substitua o parágrafo .placeholder pelo seu texto (pode usar vários <p>). Para o inglês, edite "story.p" no EN abaixo. -->
   <section class="story">
-    <h2 class="serif" data-i18n="story.h">Relato</h2>
-    <p class="placeholder" data-i18n="story.p">Em breve: um relato pessoal sobre esta iniciativa.</p>
+    <h2 data-i18n="p.h">O produto</h2>
+    <p data-i18n="p.p">O Pix Automático paga contas que se repetem, como a da escola, da academia ou do celular. A pessoa autoriza uma vez no app do banco, e as próximas cobranças são pagas na data, sem novo aceite.</p>
+    <h2 data-i18n="j.h">As quatro jornadas</h2>
+    <p data-i18n="j.p">O Banco Central definiu quatro formas de autorizar. O que muda é onde a pessoa começa e se já existe um pagamento na hora.</p>
+    <ul>
+      <li data-i18n="j.1"><b>Jornada 1: aviso no app.</b> A pessoa escolhe o Pix Automático no canal da empresa e confirma pelo aviso que chega no app do banco.</li>
+      <li data-i18n="j.2"><b>Jornada 2: QR Code para autorizar.</b> A pessoa lê o código e autoriza as próximas cobranças, sem pagar nada na hora.</li>
+      <li data-i18n="j.3"><b>Jornada 3: pagar e autorizar.</b> Um só QR Code paga a primeira cobrança e já autoriza as seguintes.</li>
+      <li data-i18n="j.4"><b>Jornada 4: oferta depois do pagamento.</b> A pessoa paga uma conta por QR Code, e o app oferece o Pix Automático para as próximas. Aceitar é opcional.</li>
+    </ul>
+    <h2 data-i18n="c.h">Desafio: 16 de junho de 2025</h2>
+    <p data-i18n="c.p">A data era do Banco Central, e valia para todo o mercado. Quem oferece conta com Pix precisava entregar o lado de quem paga, com as quatro jornadas. Nós cuidamos das duas pontas: a de quem paga, no app, e a de quem recebe. No dia do lançamento, estávamos em produção.</p>
+    <ul class="dates">
+      <li data-i18n="d.1"><b>Dez 2024</b><span>Começa o nosso discovery.</span></li>
+      <li data-i18n="d.2"><b>Fev a jun 2025</b><span>Nosso desenvolvimento e homologação.</span></li>
+    </ul>
+    <ul>
+      <li data-i18n="c.1"><b>Escopo fechado.</b> Com as quatro jornadas obrigatórias, não dava para lançar só uma parte.</li>
+      <li data-i18n="c.2"><b>Regra em movimento.</b> O guia ainda mudava durante os testes, então o sistema precisava aceitar ajustes sem refazer o que já estava pronto.</li>
+      <li data-i18n="c.3"><b>Teste em conjunto.</b> Cada autorização passa pelo banco de quem paga, pelo Banco Central e pelo banco de quem recebe. Validar dependia de todos.</li>
+    </ul>
+    <h2 data-i18n="v.h">Arquitetura</h2>
+    <figure>
+      <div class="card-vis">
+      <svg class="vis" viewBox="0 0 300 390" aria-hidden="true">
+      <path class="ln" d="M65.5 44v18M212.5 44v18M48 100v18M230 100v18M94 137h9M175 137h9M18 156v146M263 156v43M263 211v91M139 340v18"/>
+      <path class="al flow" d="M73 302v-15M73 244v-15M119 186v-24M136 205h22M124 224v31a8 8 0 0 0 8 8h26M250 205h36a8 8 0 0 0 8-8V33a8 8 0 0 0-8-8h-6"/>
+      <path class="al" d="M68 291l5-5 5 5M68 233l5-5 5 5M114 167l5-5 5 5M153 200l5 5-5 5M153 258l5 5-5 5M285 20l-5 5 5 5"/>
+      <rect class="b" x="2" y="6" width="127" height="38" rx="8"/><text class="ta" x="65.5" y="18" data-i18n="v.1">app</text><text class="tc" x="65.5" y="32.5">Flutter</text>
+      <rect class="b" x="149" y="6" width="127" height="38" rx="8"/><text class="ta" x="212.5" y="18" data-i18n="v.2">empresa</text><text class="tc" x="212.5" y="32.5">via API</text>
+      <rect class="b" x="2" y="62" width="274" height="38" rx="8"/><text class="ta" x="139" y="74" data-i18n="v.3">entrada</text><text class="tc" x="139" y="88.5">API Gateway</text>
+      <rect class="a" x="2" y="118" width="92" height="38" rx="8"/><text class="ta" x="48" y="130" data-i18n="v.4">pagador</text><text class="tc" x="48" y="144.5">ECS</text>
+      <rect class="b" x="103" y="118" width="72" height="38" rx="8"/><text class="ta" x="139" y="130" data-i18n="v.5">dados</text><text class="tc" x="139" y="144.5">DynamoDB</text>
+      <rect class="a" x="184" y="118" width="92" height="38" rx="8"/><text class="ta" x="230" y="130" data-i18n="v.6">recebedor</text><text class="tc" x="230" y="144.5">Lambda</text>
+      <rect class="a" x="34" y="186" width="102" height="38" rx="8"/><text class="ta" x="85" y="198" data-i18n="v.7">consumidores</text><text class="tc" x="85" y="212.5">Lambda</text>
+      <rect class="a" x="162" y="186" width="88" height="38" rx="8"/><text class="ta" x="206" y="198" data-i18n="v.12">webhooks</text><text class="tc" x="206" y="212.5">via HTTP</text>
+      <rect class="b dash" x="162" y="244" width="88" height="38" rx="8"/><text class="ta" x="206" y="256" data-i18n="v.8">reprocesso</text><text class="tc" x="206" y="270.5">SQS</text>
+      <rect class="b dash" x="34" y="244" width="78" height="38" rx="8"/><text class="ta" x="73" y="256" data-i18n="v.9">eventos</text><text class="tc" x="73" y="270.5">Kafka</text>
+      <rect class="b" x="2" y="302" width="274" height="38" rx="8"/><text class="ta" x="139" y="321" data-i18n="v.10">BaaS</text>
+      <rect class="b dash" x="75" y="358" width="128" height="28" rx="8"/><text class="ta" x="139" y="372" data-i18n="v.11">SPI</text>
+      </svg>
+      </div>
+      <figcaption data-i18n="v.cap">Visão simplificada: os pedidos vão por API, e as confirmações voltam por eventos e chegam à empresa por webhooks.</figcaption>
+    </figure>
+    <h2 data-i18n="k.h">Decisões</h2>
+    <ul>
+      <li data-i18n="k.1"><b>Pontas separadas.</b> Pagador e recebedor têm serviços próprios, e cada um evolui no seu ritmo.</li>
+      <li data-i18n="k.2"><b>Confirmação por eventos.</b> Autorização, cobrança e cancelamento se confirmam depois, então o sistema reage ao evento em vez de esperar.</li>
+      <li data-i18n="k.3"><b>Falha isolada.</b> O evento que falha vai para uma fila à parte e é tratado sem parar os outros.</li>
+    </ul>
   </section>
 
   <nav class="others" aria-label="Outras iniciativas">
@@ -66,8 +117,6 @@
     <ul>
           <li><a href="multi-tenant.html"><span data-i18n="o.multi-tenant">Plataforma multi-tenant</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
           <li><a href="multi-package.html"><span data-i18n="o.multi-package">Arquitetura multi-package</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-          <li><a href="carteira-cartoes.html"><span data-i18n="o.carteira-cartoes">Carteira de cartões</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-          <li><a href="conta-turbinada.html"><span data-i18n="o.conta-turbinada">Conta Turbinada</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
     </ul>
   </nav>
 </main>
@@ -78,28 +127,57 @@
     <nav aria-label="Social">
       <a href="https://github.com/felipekjr" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/felipekjr/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://medium.com/@felipekjr" target="_blank" rel="noopener">Medium</a>
     </nav>
   </div>
 </footer>
 
 <script>
   window.EN = {
-    "back": "Career",
-    "title": "Pix Automático, <em>from idea to production.</em>",
+    "back": "Back",
+    "title": "Pix Automático, <em>from discovery to first deploy.</em>",
     "summary": "I led the end-to-end delivery of Pix Automático, in the Claro Pay app and for Claro: from architecture design to roadmap and production rollout, in an environment regulated by Brazil's Central Bank (BACEN).",
     "s2.t": "Architecture", "s2.d": "Solution design and core integrations",
     "s3.t": "Roadmap", "s3.d": "Prioritization and delivery plan",
     "s4.t": "Production", "s4.d": "Rollout in a regulated environment",
-    "story.h": "Story",
-    "story.p": "Coming soon: a personal account of this initiative.",
+    "v.0": "recurring · auto",
+    "p.h": "The product",
+    "p.p": "Pix Automático pays bills that repeat, such as school, gym or mobile phone. People authorize once in their bank app, and the next charges are paid on the due date, with no new approval.",
+    "j.h": "The four journeys",
+    "j.p": "Brazil's Central Bank defined four ways to authorize. What changes is where people start and whether there is a payment right away.",
+    "j.1": "<b>Journey 1: notice in the app.</b> People choose Pix Automático in the company's channel and confirm through the notice that arrives in their bank app.",
+    "j.2": "<b>Journey 2: QR code to authorize.</b> People scan the code and authorize the next charges, paying nothing right away.",
+    "j.3": "<b>Journey 3: pay and authorize.</b> A single QR code pays the first charge and authorizes the following ones.",
+    "j.4": "<b>Journey 4: offer after the payment.</b> People pay a bill by QR code, and the app offers Pix Automático for the next ones. Accepting is optional.",
+    "c.h": "Challenge: June 16, 2025",
+    "c.p": "The date was set by the Central Bank, for the whole market. Anyone offering accounts with Pix had to deliver the payer's side, with all four journeys. We worked on both ends: the payer's, in the app, and the payee's. On launch day, we were live in production.",
+    "d.1": "<b>Dec 2024</b><span>Our discovery begins.</span>",
+    "d.2": "<b>Feb – Jun 2025</b><span>Our development and certification.</span>",
+    "c.1": "<b>Fixed scope.</b> With all four journeys mandatory, launching only a part was not an option.",
+    "c.2": "<b>Moving rules.</b> The guide was still changing during the tests, so the system had to take adjustments without redoing what was ready.",
+    "c.3": "<b>Testing together.</b> Each authorization goes through the payer's bank, the Central Bank and the payee's bank. Validating it depended on all of them.",
+    "v.h": "Architecture",
+    "v.cap": "Simplified view: requests go out through APIs, and confirmations come back as events and reach the company through webhooks.",
+    "v.1": "app",
+    "v.2": "company",
+    "v.3": "entry point",
+    "v.4": "payer",
+    "v.5": "data",
+    "v.6": "payee",
+    "v.7": "consumers",
+    "v.8": "retry",
+    "v.9": "events",
+    "v.10": "BaaS",
+    "v.11": "SPI",
+    "v.12": "webhooks",
+    "k.h": "Decisions",
+    "k.1": "<b>Separate ends.</b> Payer and payee have their own services, and each one evolves at its own pace.",
+    "k.2": "<b>Confirmation through events.</b> Authorizations, charges and cancellations are confirmed later, so the system reacts to the event instead of waiting.",
+    "k.3": "<b>Isolated failures.</b> An event that fails goes to a separate queue and is handled without stopping the others.",
     "others.h": "Other initiatives",
     "o.multi-tenant": "Multi-tenant platform",
     "o.multi-package": "Multi-package architecture",
-    "o.carteira-cartoes": "Credit card wallet",
-    "o.conta-turbinada": "Conta Turbinada",
   };
 </script>
-<script src="../assets/detail.js"></script>
+<script src="../assets/detail.js?v=65"></script>
 </body>
 </html>

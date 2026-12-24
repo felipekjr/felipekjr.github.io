@@ -1,0 +1,43 @@
+{
+  "apps": [
+    {
+      "id": "mindforest",
+      "name": "MindForest",
+      "year": 2025,
+      "icon": "assets/apps/mindforest.png",
+      "tagline": {
+        "pt": "Saúde mental que se mede e se cultiva, em empresas e escolas",
+        "en": "Mental health you can measure and grow, at work and at school"
+      },
+      "links": [
+        { "type": "site", "icon": "assets/icons/site.svg", "url": "https://mindforest.com.br" },
+        { "type": "appstore", "icon": "assets/icons/appstore.svg", "url": "https://apps.apple.com/br/app/mindforest/id6468977439" },
+        { "type": "googleplay", "icon": "assets/icons/googleplay.svg", "url": "https://play.google.com/store/apps/details?id=br.com.mindforest" }
+      ]
+    },
+    {
+      "id": "oppi",
+      "name": "Oppi Edu",
+      "year": 2026,
+      "icon": "assets/apps/oppi.png",
+      "tagline": {
+        "pt": "Gestão escolar moderna e descomplicada",
+        "en": "Modern, hassle-free school management"
+      },
+      "links": []
+    },
+    {
+      "id": "cuppi-cafe",
+      "name": "Cuppi Café",
+      "year": 2026,
+      "icon": "assets/apps/cuppi-cafe.png",
+      "tagline": {
+        "pt": "Festivais de cafeterias no celular: mapa, votação e selos",
+        "en": "Café festivals on your phone: a map, voting and stamps"
+      },
+      "links": [
+        { "type": "site", "icon": "assets/icons/site.svg", "url": "https://cuppicafe.app.br" }
+      ]
+    }
+  ]
+}
