@@ -41,7 +41,9 @@ Mental health you can measure and grow, at work and at school.
 
 ### Oppi Edu (2026)
 
-Modern, hassle-free school management. No public link yet.
+Modern, hassle-free school management.
+
+- Website: https://oppiedu.com.br
 
 ### Cuppi Café (2026)
 

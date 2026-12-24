@@ -24,7 +24,9 @@
         "pt": "Gestão escolar moderna e descomplicada",
         "en": "Modern, hassle-free school management"
       },
-      "links": []
+      "links": [
+        { "type": "site", "icon": "assets/icons/site.svg", "url": "https://oppiedu.com.br" }
+      ]
     },
     {
       "id": "cuppi-cafe",

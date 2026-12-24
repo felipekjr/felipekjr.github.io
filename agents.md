@@ -41,7 +41,9 @@ Saúde mental que se mede e se cultiva, em empresas e escolas.
 
 ### Oppi Edu (2026)
 
-Gestão escolar moderna e descomplicada. Ainda sem link público.
+Gestão escolar moderna e descomplicada.
+
+- Site: https://oppiedu.com.br
 
 ### Cuppi Café (2026)
 

@@ -64,13 +64,15 @@ p, li { text-wrap: pretty; }
 .mode button:hover, .mode button[aria-pressed="true"] { color: var(--ink); }
 .mode button[aria-pressed="true"] { background: var(--card-bg); box-shadow: var(--card); }
 .mode .ic { width: 16px; height: 16px; }
-.theme { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--muted); }
+.theme { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--muted); }
 .theme:hover { color: var(--ink); }
 .theme .ic { width: 17px; height: 17px; }
 .theme .sun, :root[data-theme="dark"] .theme .moon { display: none; }   /* the icon shows the theme you go to */
 :root[data-theme="dark"] .theme .sun { display: block; }
 .lang { display: flex; font-size: .8125rem; }
-.lang button { min-width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--muted); }
+:is(.theme, .lang button, .btn, .who, .md-copy, .mode button)::before { content: ""; position: absolute; inset: -4px 0; }   /* 44px to the finger */
+.mode button::before { inset: -7px 0; }
+.lang button { position: relative; min-width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--muted); }
 .lang button:hover, .lang button[aria-pressed="true"] { color: var(--ink); }
 .lang button[aria-pressed="true"] { font-weight: 600; }
 
@@ -106,13 +108,13 @@ p, li { text-wrap: pretty; }
 .agent pre { margin: 24px 0 0; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .agent a { text-decoration-color: var(--edge); text-underline-offset: 3px; }
 .agent a:hover { text-decoration-color: currentColor; }
-#md-file { color: var(--muted); }
-.md-copy { height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 500; }
+#md-file { padding-block: 10px; color: var(--muted); }
+.md-copy { position: relative; height: 36px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: .875rem; font-weight: 500; }
 .md-copy[hidden] { display: none; }
 
 /* Apps: icon and name, two-line description, links in the bottom right corner. The whole card opens the site. */
 .apps { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.apps:empty { min-height: 170px; }   /* room for the three cards until home.js draws them, so what is below does not jump */
+.apps:empty { min-height: 171px; }   /* room for the three cards until home.js draws them, so what is below does not jump */
 .app { position: relative; display: flex; flex-direction: column; padding: 20px; transition: box-shadow .15s; }
 .app:has(h3 a):hover { box-shadow: 0 0 0 1px var(--ring-2), var(--drop); }
 .app h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
@@ -176,7 +178,7 @@ p, li { text-wrap: pretty; }
 .detail main :is(a, pre) { scroll-margin-top: 88px; }   /* keyboard focus never lands under the bar */
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .top-left { display: flex; align-items: center; gap: 18px; }
-.top .who { display: flex; align-items: center; gap: 10px; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; text-decoration: none; }
+.top .who { position: relative; display: flex; align-items: center; gap: 10px; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; text-decoration: none; }
 .top .avatar { width: 36px; height: 36px; border-radius: 11px; }
 .top-right { display: flex; align-items: center; gap: 10px; margin-right: -8px; }
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 36px; height: 36px; font-size: .875rem; color: var(--muted); text-decoration: none; }
@@ -187,6 +189,7 @@ p, li { text-wrap: pretty; }
 .case-copy { display: grid; gap: 10px; margin-top: 36px; }
 .case-copy h1 { font-size: 2rem; line-height: 1.2; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
 .case-copy em { font-style: normal; }
+.nb { white-space: nowrap; }
 .eyebrow { font-size: .875rem; color: var(--muted); }
 .lede { max-width: 62ch; color: var(--muted); font-size: 1.125rem; line-height: 1.6; }
 .track { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -208,7 +211,7 @@ p, li { text-wrap: pretty; }
 .story code { font: .875em/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
 .story figure { min-width: 0; margin: 8px 0; }
 .story img { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--ring); }
-.story figcaption { margin-top: 10px; font-size: .8125rem; }
+.story figcaption { margin-top: 10px; font-size: .8125rem; text-wrap: balance; }
 .story .code { border-radius: 14px; background: var(--card-bg); box-shadow: var(--card); }
 .story .code figcaption { margin: 0; padding: 10px 18px; border-bottom: 1px solid var(--line); }
 .story pre { margin: 0; padding: 16px 18px; overflow-x: auto; scrollbar-width: none; }   /* only phones need to scroll it */
@@ -221,7 +224,7 @@ p, li { text-wrap: pretty; }
 .others svg { width: 15px; height: 15px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 56px 32px; color: var(--muted); font-size: .875rem; }
 .foot nav { display: flex; gap: 1.25rem; }
-.foot a { text-decoration: none; }
+.foot a { margin-block: -12px; padding-block: 12px; text-decoration: none; }
 .foot a:hover { color: var(--ink); }
 .vis .b { fill: var(--fill); stroke: var(--edge); stroke-width: 1; }
 .vis .ln { fill: none; stroke: var(--edge); stroke-width: 1; }
@@ -251,6 +254,10 @@ p, li { text-wrap: pretty; }
   .page { display: block; max-width: 640px; }
   .prefs { top: 28px; }
   .mode { align-self: flex-end; }
+  .mode button { width: 38px; }
+  .app-links { gap: 8px; }
+  .app-links a { width: 36px; height: 36px; }
+  .app-links a::after { inset: -4px; }
   .mode button::after { inset: calc(100% + 8px) 0 auto auto; margin-right: -3px; translate: 0 -8px !important; }   /* below, so it covers neither the theme button nor the edge */
   .mode button:is(:hover, :focus-visible)::after { translate: 0 !important; }
   .me { padding: 28px 0 0; }
@@ -262,6 +269,11 @@ p, li { text-wrap: pretty; }
   .apps:empty { min-height: 374px; }
   .job { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
   .jobs { padding-inline: 18px; }
+  /* Role | Company: when the company goes to the next line, the bar lands left of the edge and is clipped, so none is left hanging */
+  ol.jobs h3 { --bar: .704em; display: flex; flex-wrap: wrap; margin-left: calc(-1 * var(--bar)); clip-path: inset(-4px -4px -4px var(--bar)); }
+  ol.jobs h3 b { margin-left: var(--bar); }
+  .case .card-vis { padding: 24px 12px; }
+  .case .vis text { font-size: 11px; }
   .track { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .story .card-vis { padding: 24px 16px; }
   .story .dates li { grid-template-columns: 1fr; }
@@ -272,7 +284,7 @@ p, li { text-wrap: pretty; }
   .top-right { gap: 0; }
   .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 480px) { .apps:empty { min-height: 466px; } }
+@media (max-width: 480px) { .apps:empty { min-height: 530px; } }
 
 /* Entrance: when a page opens, its pieces fade in one after the other, from top to bottom. --i is the
    turn of each one; whatever has no turn of its own is further down the page and comes last. The top
