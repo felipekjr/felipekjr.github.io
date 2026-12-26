@@ -40,6 +40,28 @@
       "links": [
         { "type": "site", "icon": "assets/icons/site.svg", "url": "https://cuppicafe.app.br" }
       ]
+    },
+    {
+      "id": "arme-closet",
+      "name": "Armê Closet",
+      "year": 2026,
+      "icon": "assets/apps/arme-closet.webp",
+      "tagline": {
+        "pt": "Gestão de lojas que alugam e vendem roupas de festa",
+        "en": "Management for shops that rent and sell formalwear"
+      },
+      "links": []
+    },
+    {
+      "id": "kenppo",
+      "name": "Kenppo",
+      "year": 2026,
+      "icon": "assets/apps/kenppo.webp",
+      "tagline": {
+        "pt": "Gestão de academias de luta: turmas, graduação e cobrança",
+        "en": "Martial arts gym management: classes, belts and billing"
+      },
+      "links": []
     }
   ]
 }

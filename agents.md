@@ -1,12 +1,12 @@
 # Felipe Rodrigues
 
-> Líder Técnico na Claro S.A., em Natal, Brasil. Lidera tecnicamente Pix, Open Finance e Cartão de Crédito e constrói três startups: MindForest, Oppi Edu e Cuppi Café.
+> Líder Técnico na Claro S.A., em Natal, Brasil. Lidera tecnicamente Pix, Open Finance e Cartão de Crédito e constrói cinco startups: MindForest, Oppi Edu, Cuppi Café, Armê Closet e Kenppo.
 
 Este arquivo é a versão do site escrita para IA. Ele reúne o conteúdo da home e das iniciativas, com um resumo do artigo.
 
 - Site: https://felipekjr.github.io/
 - Em inglês: https://felipekjr.github.io/agents.en.md
-- Atualizado em: 2026-12-24
+- Atualizado em: 2026-12-26
 
 ## Como usar este arquivo
 
@@ -50,6 +50,18 @@ Gestão escolar moderna e descomplicada.
 Festivais de cafeterias no celular: mapa, votação e selos.
 
 - Site: https://cuppicafe.app.br
+
+### Armê Closet (2026)
+
+Gestão de lojas que alugam e vendem roupas de festa.
+
+- Situação: em construção, ainda sem site público.
+
+### Kenppo (2026)
+
+Gestão de academias de luta: turmas, graduação e cobrança.
+
+- Situação: em construção, ainda sem site público.
 
 ## Experiência
 

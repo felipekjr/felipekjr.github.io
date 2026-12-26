@@ -114,7 +114,7 @@ p, li { text-wrap: pretty; }
 
 /* Apps: icon and name, two-line description, links in the bottom right corner. The whole card opens the site. */
 .apps { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.apps:empty { min-height: 171px; }   /* room for the three cards until home.js draws them, so what is below does not jump */
+.apps:empty { min-height: 311px; }   /* room for the five cards until home.js draws them, so what is below does not jump */
 .app { position: relative; display: flex; flex-direction: column; padding: 20px; transition: box-shadow .15s; }
 .app:has(h3 a):hover { box-shadow: 0 0 0 1px var(--ring-2), var(--drop); }
 .app h3 { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
@@ -244,7 +244,7 @@ p, li { text-wrap: pretty; }
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1140px) { .page { grid-template-columns: 290px minmax(0, 1fr); gap: 40px; } }
 /* Below this, three cards side by side are too narrow for two-line descriptions: one per row */
-@media (max-width: 1279px) { .apps { grid-template-columns: minmax(0, 1fr); gap: 12px; } .apps:empty { min-height: 398px; } }
+@media (max-width: 1279px) { .apps { grid-template-columns: minmax(0, 1fr); gap: 12px; } .apps:empty { min-height: 671px; } }
 @media (min-width: 481px) and (max-width: 1279px) {
   .app { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .app h3 { grid-column: 1 / -1; }
@@ -266,7 +266,7 @@ p, li { text-wrap: pretty; }
 }
 @media (max-width: 640px) {
   .app { padding: 16px; }
-  .apps:empty { min-height: 374px; }
+  .apps:empty { min-height: 631px; }
   .job { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
   .jobs { padding-inline: 18px; }
   /* Role | Company: when the company goes to the next line, the bar lands left of the edge and is clipped, so none is left hanging */
@@ -284,7 +284,7 @@ p, li { text-wrap: pretty; }
   .top-right { gap: 0; }
   .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-width: 480px) { .apps:empty { min-height: 530px; } }
+@media (max-width: 480px) { .apps:empty { min-height: 787px; } }
 
 /* Entrance: when a page opens, its pieces fade in one after the other, from top to bottom. --i is the
    turn of each one; whatever has no turn of its own is further down the page and comes last. The top

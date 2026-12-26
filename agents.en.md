@@ -1,12 +1,12 @@
 # Felipe Rodrigues
 
-> Tech Lead at Claro S.A., based in Natal, Brazil. Leads Pix, Open Finance and Credit Cards on the technical side and is building three startups: MindForest, Oppi Edu and Cuppi Café.
+> Tech Lead at Claro S.A., based in Natal, Brazil. Leads Pix, Open Finance and Credit Cards on the technical side and is building five startups: MindForest, Oppi Edu, Cuppi Café, Armê Closet and Kenppo.
 
 This file is the version of the site written for AI. It brings together the home page and the initiatives, with a summary of the article.
 
 - Site: https://felipekjr.github.io/
 - In Portuguese: https://felipekjr.github.io/agents.md
-- Updated on: 2026-12-24
+- Updated on: 2026-12-26
 
 ## How to use this file
 
@@ -50,6 +50,18 @@ Modern, hassle-free school management.
 Café festivals on your phone: a map, voting and stamps.
 
 - Website: https://cuppicafe.app.br
+
+### Armê Closet (2026)
+
+Management for shops that rent and sell formalwear.
+
+- Status: in development, no public website yet.
+
+### Kenppo (2026)
+
+Martial arts gym management: classes, belts and billing.
+
+- Status: in development, no public website yet.
 
 ## Experience
 
