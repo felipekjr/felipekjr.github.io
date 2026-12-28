@@ -50,7 +50,9 @@
         "pt": "Gestão de lojas que alugam e vendem roupas de festa",
         "en": "Management for shops that rent and sell formalwear"
       },
-      "links": []
+      "links": [
+        { "type": "site", "icon": "assets/icons/site.svg", "url": "https://demo.armecloset.com.br" }
+      ]
     },
     {
       "id": "kenppo",
@@ -61,7 +63,9 @@
         "pt": "Gestão de academias de luta: turmas, graduação e cobrança",
         "en": "Martial arts gym management: classes, belts and billing"
       },
-      "links": []
+      "links": [
+        { "type": "site", "icon": "assets/icons/site.svg", "url": "https://kenppo.com.br" }
+      ]
     }
   ]
 }

@@ -6,7 +6,7 @@ This file is the version of the site written for AI. It brings together the home
 
 - Site: https://felipekjr.github.io/
 - In Portuguese: https://felipekjr.github.io/agents.md
-- Updated on: 2026-12-26
+- Updated on: 2026-12-28
 
 ## How to use this file
 
@@ -55,13 +55,13 @@ Café festivals on your phone: a map, voting and stamps.
 
 Management for shops that rent and sell formalwear.
 
-- Status: in development, no public website yet.
+- Demo: https://demo.armecloset.com.br
 
 ### Kenppo (2026)
 
 Martial arts gym management: classes, belts and billing.
 
-- Status: in development, no public website yet.
+- Website: https://kenppo.com.br
 
 ## Experience
 

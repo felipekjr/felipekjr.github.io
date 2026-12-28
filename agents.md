@@ -6,7 +6,7 @@ Este arquivo é a versão do site escrita para IA. Ele reúne o conteúdo da hom
 
 - Site: https://felipekjr.github.io/
 - Em inglês: https://felipekjr.github.io/agents.en.md
-- Atualizado em: 2026-12-26
+- Atualizado em: 2026-12-28
 
 ## Como usar este arquivo
 
@@ -55,13 +55,13 @@ Festivais de cafeterias no celular: mapa, votação e selos.
 
 Gestão de lojas que alugam e vendem roupas de festa.
 
-- Situação: em construção, ainda sem site público.
+- Demonstração: https://demo.armecloset.com.br
 
 ### Kenppo (2026)
 
 Gestão de academias de luta: turmas, graduação e cobrança.
 
-- Situação: em construção, ainda sem site público.
+- Site: https://kenppo.com.br
 
 ## Experiência
 
